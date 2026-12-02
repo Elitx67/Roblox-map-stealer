@@ -14,13 +14,13 @@ if makefolder then pcall(function() makefolder("PiggyMaps") end) end
 
 local LANG = {
     English = {
-        ["AUTOBUILD"]="AUTOBUILD",["SELECT MAP"]="SELECT MAP",["PREVIEW LOCAL"]="PREVIEW LOCAL",["UPLOAD SERVER"]="UPLOAD SERVER",["CLEAR"]="CLEAR",["MOVE"]="MOVE",["ROTATE"]="ROTATE",["Status: Idle"]="Status: Idle",["Move Snap"]="Move Snap",["Angle Snap (deg)"]="Angle Snap (deg)",["SETTINGS"]="SETTINGS",["FILE MANAGER"]="FILE MANAGER",["SAVE MAP"]="SAVE MAP",["CANCEL"]="CANCEL",["FORMAT: NEW VERSION"]="FORMAT: NEW VERSION",["FORMAT: OLD VERSION"]="FORMAT: OLD VERSION",["ZONE EDITOR"]="ZONE EDITOR",["SPAWN ZONE"]="SPAWN ZONE",["TP ZONE TO ME"]="TP ZONE TO ME",["RESIZE BOX"]="RESIZE BOX",["SAVE AREA"]="SAVE AREA",["CLEAR BOX"]="CLEAR BOX",["INSTANT SAVE ALL"]="INSTANT SAVE ALL",["Disable invisible blocks"]="Disable invisible blocks",["Dont Build InvBlocks"]="Don't Build Invisible Blocks",["Save Players?"]="Save Players?",["Save NPCs?"]="Save NPCs?",["Save InvLights?"]="Save InvLights?",["Load InvLights?"]="Load InvLights?",["Skip Duplicates"]="Skip Duplicates",["Auto-clear preview"]="Auto-clear preview",["Show warnings"]="Show warnings",["Preview transparency"]="Preview transparency",["Search timeout (s)"]="Search timeout (s)",["Build speed (s)"]="Build speed (s)",["Language"]="Language",["CLOSE"]="CLOSE",["Reset settings"]="Reset settings",["Reset Warning"]="Reset Warning",["CREDITS AND LINKS"]="CREDITS AND LINKS",["ON"]="ON",["OFF"]="OFF",["hide"]="hide",["show"]="show",["Spawn zone first!"]="Spawn zone first!",["Resize Active"]="Resize Active",["Preview Loaded"]="Preview Loaded",["File not found"]="File not found",["Error: No preview active"]="Error: No preview active",["Error: Remotes not found"]="Error: Remotes not found",["No data to upload"]="No data to upload",["Upload Cancelled by user"]="Upload Cancelled by user",["Upload Finished"]="Upload Finished",["Saved: "]="Saved: ",["parts (size: "]="parts (size: ",["KB)"]="KB)",["Error saving file. Try again."]="Error saving file. Try again.",["Blocks: "]="Blocks: ",[" (fails: "]=" (fails: ",["Settings reset"]="Settings reset",["Skipped invisible blocks"]="Skipped invisible blocks",["Resize handles hidden"]="Resize handles hidden",["Resize handles shown"]="Resize handles shown",["Blocks in file:"]="Blocks in file:",["Instant Save Complete"]="Instant Save Complete",["Size: "]="Size: ",
+        ["AUTOBUILD"]="AUTOBUILD",["SELECT MAP"]="SELECT MAP",["PREVIEW LOCAL"]="PREVIEW LOCAL",["UPLOAD SERVER"]="UPLOAD SERVER",["CLEAR"]="CLEAR",["MOVE"]="MOVE",["ROTATE"]="ROTATE",["Status: Idle"]="Status: Idle",["Move Snap"]="Move Snap",["Angle Snap (deg)"]="Angle Snap (deg)",["SETTINGS"]="SETTINGS",["FILE MANAGER"]="FILE MANAGER",["SAVE MAP"]="SAVE MAP",["CANCEL"]="CANCEL",["FORMAT: NEW VERSION"]="FORMAT: NEW VERSION",["FORMAT: OLD VERSION"]="FORMAT: OLD VERSION",["ZONE EDITOR"]="ZONE EDITOR",["SPAWN ZONE"]="SPAWN ZONE",["TP ZONE TO ME"]="TP ZONE TO ME",["RESIZE BOX"]="RESIZE BOX",["SAVE AREA"]="SAVE AREA",["CLEAR BOX"]="CLEAR BOX",["INSTANT SAVE ALL"]="INSTANT SAVE ALL",["Disable invisible blocks"]="Disable invisible blocks",["Dont Build InvBlocks"]="Don't Build Invisible Blocks",["Save Players?"]="Save Players?",["Save NPCs?"]="Save NPCs?",["Save InvLights?"]="Save InvLights?",["Load InvLights?"]="Load InvLights?",["Skip Duplicates"]="Skip Duplicates",["Auto-clear preview"]="Auto-clear preview",["Show warnings"]="Show warnings",["Preview transparency"]="Preview transparency",["Search timeout (s)"]="Search timeout (s)",["Build speed (s)"]="Build speed (s)",["Language"]="Language",["CLOSE"]="CLOSE",["Reset settings"]="Reset settings",["Reset Warning"]="Reset Warning",["CREDITS AND LINKS"]="CREDITS AND LINKS",["ON"]="ON",["OFF"]="OFF",["hide"]="hide",["show"]="show",["Spawn zone first!"]="Spawn zone first!",["Resize Active"]="Resize Active",["Preview Loaded"]="Preview Loaded",["File not found"]="File not found",["Error: No preview active"]="Error: No preview active",["Error: Remotes not found"]="Error: Remotes not found",["No data to upload"]="No data to upload",["Upload Cancelled by user"]="Upload Cancelled by user",["Upload Finished"]="Upload Finished",["Saved: "]="Saved: ",["parts (size: "]="parts (size: ",["KB)"]="KB)",["Error saving file. Try again."]="Error saving file. Try again.",["Blocks: "]="Blocks: ",[" (fails: "]=" (fails: ",["Settings reset"]="Settings reset",["Skipped invisible blocks"]="Skipped invisible blocks",["Resize handles hidden"]="Resize handles hidden",["Resize handles shown"]="Resize handles shown",["Blocks in file:"]="Blocks in file:",["Instant Save Complete"]="Instant Save Complete",["Size: "]="Size: ",["Fast parallel upload"]="Fast parallel upload",["Parallel jobs"]="Parallel jobs",
     },
     Spanish = {
-        ["AUTOBUILD"]="AUTOCONSTRUIR",["SELECT MAP"]="SELECCIONAR MAPA",["PREVIEW LOCAL"]="VISTA PREVIA LOCAL",["UPLOAD SERVER"]="SUBIR AL SERVIDOR",["CLEAR"]="LIMPIAR",["MOVE"]="MOVER",["ROTATE"]="ROTAR",["Status: Idle"]="Estado: Inactivo",["Move Snap"]="Ajuste de movimiento",["Angle Snap (deg)"]="Ajuste de ángulo (grados)",["SETTINGS"]="AJUSTES",["FILE MANAGER"]="ADMINISTRADOR DE ARCHIVOS",["SAVE MAP"]="GUARDAR MAPA",["CANCEL"]="CANCELAR",["FORMAT: NEW VERSION"]="FORMATO: NUEVA VERSIÓN",["FORMAT: OLD VERSION"]="FORMATO: VIEJA VERSIÓN",["ZONE EDITOR"]="EDITOR DE ZONA",["SPAWN ZONE"]="ZONA DE APARICIÓN",["TP ZONE TO ME"]="TELEPORTAR ZONA A MÍ",["RESIZE BOX"]="REDIMENSIONAR CAJA",["SAVE AREA"]="GUARDAR ÁREA",["CLEAR BOX"]="LIMPIAR CAJA",["INSTANT SAVE ALL"]="GUARDADO INSTANTÁNEO",["Disable invisible blocks"]="Desactivar bloques invisibles",["Dont Build InvBlocks"]="No construir bloques invisibles",["Save Players?"]="¿Guardar jugadores?",["Save NPCs?"]="¿Guardar NPCs?",["Save InvLights?"]="¿Guardar InvLights?",["Load InvLights?"]="¿Cargar InvLights?",["Skip Duplicates"]="Omitir duplicados",["Auto-clear preview"]="Limpiar vista previa automáticamente",["Show warnings"]="Mostrar advertencias",["Preview transparency"]="Transparencia de vista previa",["Search timeout (s)"]="Tiempo de búsqueda (s)",["Build speed (s)"]="Velocidad de construcción (s)",["Language"]="Idioma",["CLOSE"]="CERRAR",["Reset settings"]="Restablecer ajustes",["Reset Warning"]="Reiniciar advertencia",["CREDITS AND LINKS"]="CRÉDITOS Y ENLACES",["ON"]="ACTIVADO",["OFF"]="DESACTIVADO",["hide"]="ocultar",["show"]="mostrar",["Spawn zone first!"]="¡Primero crea la zona!",["Resize Active"]="Redimensionando",["Preview Loaded"]="Vista previa cargada",["File not found"]="Archivo no encontrado",["Error: No preview active"]="Error: No hay vista previa activa",["Error: Remotes not found"]="Error: No se encontraron los remotes",["No data to upload"]="No hay datos para subir",["Upload Cancelled by user"]="Subida cancelada por el usuario",["Upload Finished"]="Subida finalizada",["Saved: "]="Guardado: ",["parts (size: "]="partes (tamaño: ",["KB)"]="KB)",["Error saving file. Try again."]="Error al guardar. Intenta de nuevo.",["Blocks: "]="Bloques: ",[" (fails: "]=" (fallos: ",["Settings reset"]="Ajustes restablecidos",["Skipped invisible blocks"]="Bloques invisibles omitidos",["Resize handles hidden"]="Controles de redimensionamiento ocultos",["Resize handles shown"]="Controles de redimensionamiento mostrados",["Blocks in file:"]="Bloques en archivo:",["Instant Save Complete"]="Guardado instantáneo completo",["Size: "]="Tamaño: ",
+        ["AUTOBUILD"]="AUTOCONSTRUIR",["SELECT MAP"]="SELECCIONAR MAPA",["PREVIEW LOCAL"]="VISTA PREVIA LOCAL",["UPLOAD SERVER"]="SUBIR AL SERVIDOR",["CLEAR"]="LIMPIAR",["MOVE"]="MOVER",["ROTATE"]="ROTAR",["Status: Idle"]="Estado: Inactivo",["Move Snap"]="Ajuste de movimiento",["Angle Snap (deg)"]="Ajuste de ángulo (grados)",["SETTINGS"]="AJUSTES",["FILE MANAGER"]="ADMINISTRADOR DE ARCHIVOS",["SAVE MAP"]="GUARDAR MAPA",["CANCEL"]="CANCELAR",["FORMAT: NEW VERSION"]="FORMATO: NUEVA VERSIÓN",["FORMAT: OLD VERSION"]="FORMATO: VIEJA VERSIÓN",["ZONE EDITOR"]="EDITOR DE ZONA",["SPAWN ZONE"]="ZONA DE APARICIÓN",["TP ZONE TO ME"]="TELEPORTAR ZONA A MÍ",["RESIZE BOX"]="REDIMENSIONAR CAJA",["SAVE AREA"]="GUARDAR ÁREA",["CLEAR BOX"]="LIMPIAR CAJA",["INSTANT SAVE ALL"]="GUARDADO INSTANTÁNEO",["Disable invisible blocks"]="Desactivar bloques invisibles",["Dont Build InvBlocks"]="No construir bloques invisibles",["Save Players?"]="¿Guardar jugadores?",["Save NPCs?"]="¿Guardar NPCs?",["Save InvLights?"]="¿Guardar InvLights?",["Load InvLights?"]="¿Cargar InvLights?",["Skip Duplicates"]="Omitir duplicados",["Auto-clear preview"]="Limpiar vista previa automáticamente",["Show warnings"]="Mostrar advertencias",["Preview transparency"]="Transparencia de vista previa",["Search timeout (s)"]="Tiempo de búsqueda (s)",["Build speed (s)"]="Velocidad de construcción (s)",["Language"]="Idioma",["CLOSE"]="CERRAR",["Reset settings"]="Restablecer ajustes",["Reset Warning"]="Reiniciar advertencia",["CREDITS AND LINKS"]="CRÉDITOS Y ENLACES",["ON"]="ACTIVADO",["OFF"]="DESACTIVADO",["hide"]="ocultar",["show"]="mostrar",["Spawn zone first!"]="¡Primero crea la zona!",["Resize Active"]="Redimensionando",["Preview Loaded"]="Vista previa cargada",["File not found"]="Archivo no encontrado",["Error: No preview active"]="Error: No hay vista previa activa",["Error: Remotes not found"]="Error: No se encontraron los remotes",["No data to upload"]="No hay datos para subir",["Upload Cancelled by user"]="Subida cancelada por el usuario",["Upload Finished"]="Subida finalizada",["Saved: "]="Guardado: ",["parts (size: "]="partes (tamaño: ",["KB)"]="KB)",["Error saving file. Try again."]="Error al guardar. Intenta de nuevo.",["Blocks: "]="Bloques: ",[" (fails: "]=" (fallos: ",["Settings reset"]="Ajustes restablecidos",["Skipped invisible blocks"]="Bloques invisibles omitidos",["Resize handles hidden"]="Controles de redimensionamiento ocultos",["Resize handles shown"]="Controles de redimensionamiento mostrados",["Blocks in file:"]="Bloques en archivo:",["Instant Save Complete"]="Guardado instantáneo completo",["Size: "]="Tamaño: ",["Fast parallel upload"]="Subida rápida paralela",["Parallel jobs"]="Trabajos en paralelo",
     },
     Portuguese = {
-        ["AUTOBUILD"]="AUTOCONSTRUIR",["SELECT MAP"]="SELECIONAR MAPA",["PREVIEW LOCAL"]="PRÉ-VISUALIZAÇÃO LOCAL",["UPLOAD SERVER"]="ENVIAR PARA SERVIDOR",["CLEAR"]="LIMPAR",["MOVE"]="MOVER",["ROTATE"]="GIRAR",["Status: Idle"]="Status: Inativo",["Move Snap"]="Ajuste de movimento",["Angle Snap (deg)"]="Ajuste de ângulo (graus)",["SETTINGS"]="CONFIGURAÇÕES",["FILE MANAGER"]="GERENCIADOR DE ARQUIVOS",["SAVE MAP"]="SALVAR MAPA",["CANCEL"]="CANCELAR",["FORMAT: NEW VERSION"]="FORMATO: NOVA VERSÃO",["FORMAT: OLD VERSION"]="FORMATO: VERSÃO ANTIGA",["ZONE EDITOR"]="EDITOR DE ZONA",["SPAWN ZONE"]="ZONA DE SPAWN",["TP ZONE TO ME"]="TELEPORTAR ZONA PARA MIM",["RESIZE BOX"]="REDIMENSIONAR CAIXA",["SAVE AREA"]="SALVAR ÁREA",["CLEAR BOX"]="LIMPAR CAIXA",["INSTANT SAVE ALL"]="SALVAR TUDO INSTANTÂNEO",["Disable invisible blocks"]="Desativar blocos invisíveis",["Dont Build InvBlocks"]="Não construir blocos invisíveis",["Save Players?"]="Salvar jogadores?",["Save NPCs?"]="Salvar NPCs?",["Save InvLights?"]="Salvar InvLights?",["Load InvLights?"]="Carregar InvLights?",["Skip Duplicates"]="Pular duplicados",["Auto-clear preview"]="Limpar pré-visualização automaticamente",["Show warnings"]="Mostrar avisos",["Preview transparency"]="Transparência da pré-visualização",["Search timeout (s)"]="Tempo de busca (s)",["Build speed (s)"]="Velocidade de construção (s)",["Language"]="Idioma",["CLOSE"]="FECHAR",["Reset settings"]="Restaurar configurações",["Reset Warning"]="Reiniciar aviso",["CREDITS AND LINKS"]="CRÉDITOS E LINKS",["ON"]="LIGADO",["OFF"]="DESLIGADO",["hide"]="ocultar",["show"]="mostrar",["Spawn zone first!"]="Crie a zona primeiro!",["Resize Active"]="Redimensionando",["Preview Loaded"]="Pré-visualização carregada",["File not found"]="Arquivo não encontrado",["Error: No preview active"]="Erro: Nenhuma pré-visualização ativa",["Error: Remotes not found"]="Erro: Remotes não encontrados",["No data to upload"]="Sem dados para enviar",["Upload Cancelled by user"]="Envio cancelado pelo usuário",["Upload Finished"]="Envio finalizado",["Saved: "]="Salvo: ",["parts (size: "]="partes (tamanho: ",["KB)"]="KB)",["Error saving file. Try again."]="Erro ao salvar. Tente novamente.",["Blocks: "]="Blocos: ",[" (fails: "]=" (falhas: ",["Settings reset"]="Configurações restauradas",["Skipped invisible blocks"]="Blocos invisíveis ignorados",["Resize handles hidden"]="Controles de redimensionamento ocultos",["Resize handles shown"]="Controles de redimensionamento mostrados",["Blocks in file:"]="Blocos no arquivo:",["Instant Save Complete"]="Salvamento instantâneo completo",["Size: "]="Tamanho: ",
+        ["AUTOBUILD"]="AUTOCONSTRUIR",["SELECT MAP"]="SELECIONAR MAPA",["PREVIEW LOCAL"]="PRÉ-VISUALIZAÇÃO LOCAL",["UPLOAD SERVER"]="ENVIAR PARA SERVIDOR",["CLEAR"]="LIMPAR",["MOVE"]="MOVER",["ROTATE"]="GIRAR",["Status: Idle"]="Status: Inativo",["Move Snap"]="Ajuste de movimento",["Angle Snap (deg)"]="Ajuste de ângulo (graus)",["SETTINGS"]="CONFIGURAÇÕES",["FILE MANAGER"]="GERENCIADOR DE ARQUIVOS",["SAVE MAP"]="SALVAR MAPA",["CANCEL"]="CANCELAR",["FORMAT: NEW VERSION"]="FORMATO: NOVA VERSÃO",["FORMAT: OLD VERSION"]="FORMATO: VERSÃO ANTIGA",["ZONE EDITOR"]="EDITOR DE ZONA",["SPAWN ZONE"]="ZONA DE SPAWN",["TP ZONE TO ME"]="TELEPORTAR ZONA PARA MIM",["RESIZE BOX"]="REDIMENSIONAR CAIXA",["SAVE AREA"]="SALVAR ÁREA",["CLEAR BOX"]="LIMPAR CAIXA",["INSTANT SAVE ALL"]="SALVAR TUDO INSTANTÂNEO",["Disable invisible blocks"]="Desativar blocos invisíveis",["Dont Build InvBlocks"]="Não construir blocos invisíveis",["Save Players?"]="Salvar jogadores?",["Save NPCs?"]="Salvar NPCs?",["Save InvLights?"]="Salvar InvLights?",["Load InvLights?"]="Carregar InvLights?",["Skip Duplicates"]="Pular duplicados",["Auto-clear preview"]="Limpar pré-visualização automaticamente",["Show warnings"]="Mostrar avisos",["Preview transparency"]="Transparência da pré-visualização",["Search timeout (s)"]="Tempo de busca (s)",["Build speed (s)"]="Velocidade de construção (s)",["Language"]="Idioma",["CLOSE"]="FECHAR",["Reset settings"]="Restaurar configurações",["Reset Warning"]="Reiniciar aviso",["CREDITS AND LINKS"]="CRÉDITOS E LINKS",["ON"]="LIGADO",["OFF"]="DESLIGADO",["hide"]="ocultar",["show"]="mostrar",["Spawn zone first!"]="Crie a zona primeiro!",["Resize Active"]="Redimensionando",["Preview Loaded"]="Pré-visualização carregada",["File not found"]="Arquivo não encontrado",["Error: No preview active"]="Erro: Nenhuma pré-visualização ativa",["Error: Remotes not found"]="Erro: Remotes não encontrados",["No data to upload"]="Sem dados para enviar",["Upload Cancelled by user"]="Envio cancelado pelo usuário",["Upload Finished"]="Envio finalizado",["Saved: "]="Salvo: ",["parts (size: "]="partes (tamanho: ",["KB)"]="KB)",["Error saving file. Try again."]="Erro ao salvar. Tente novamente.",["Blocks: "]="Blocos: ",[" (fails: "]=" (falhas: ",["Settings reset"]="Configurações restauradas",["Skipped invisible blocks"]="Blocos invisíveis ignorados",["Resize handles hidden"]="Controles de redimensionamento ocultos",["Resize handles shown"]="Controles de redimensionamento mostrados",["Blocks in file:"]="Blocos no arquivo:",["Instant Save Complete"]="Salvamento instantâneo completo",["Size: "]="Tamanho: ",["Fast parallel upload"]="Envio rápido paralelo",["Parallel jobs"]="Trabalhos em paralelo",
     }
 }
 
@@ -492,13 +492,14 @@ local function activateZoneScale()
 end
 
 local settings = {
+    fastUpload = true, parallel = 8,
     disableInvisible = false, dontBuildInvBlocks = false, buildDelay = 0.05,
     autoClearPreview = false, showWarnings = true, searchTimeout = 20,
     previewTransparency = 0.5, savePlayers = false, saveNPCs = false,
     saveInvLights = true, loadInvLights = true, skipDuplicates = false,
 }
 
-local PanelSettings, SetContent = createPanel("SETTINGS", UDim2.fromOffset(300, 550), UDim2.new(0.5, -150, 0.5, -275))
+local PanelSettings, SetContent = createPanel("SETTINGS", UDim2.fromOffset(300, 620), UDim2.new(0.5, -150, 0.5, -310))
 PanelSettings.Parent = ScreenGui; PanelSettings.Visible = false
 local toggleButtons = {}
 
@@ -510,28 +511,30 @@ local function createToggle(parent, y, key, labelKey)
     btn.MouseButton1Click:Connect(function() settings[key] = not settings[key]; btn.Text = settings[key] and translate("ON") or translate("OFF"); btn.BackgroundColor3 = settings[key] and Colors.Success or Colors.Accent end)
 end
 
-local function createSlider(parent, y, key, labelKey, minVal, maxVal)
-    local lbl = Instance.new("TextLabel", parent); lbl.Size = UDim2.new(0.5, 0, 0, 28); lbl.Position = UDim2.fromOffset(0, y); lbl.Text = translate(labelKey) .. ": " .. string.format("%.2f", settings[key]); lbl:SetAttribute("TranslationKey", labelKey); lbl.TextColor3 = Color3.new(1,1,1); lbl.BackgroundTransparency = 1; lbl.Font = Enum.Font.GothamBold; lbl.TextSize = 12; lbl.TextXAlignment = Enum.TextXAlignment.Left
+local function createSlider(parent, y, key, labelKey, minVal, maxVal, isInt)
+    local function fmt(v) return isInt and string.format("%d", math.floor(v + 0.5)) or string.format("%.2f", v) end
+    local lbl = Instance.new("TextLabel", parent); lbl.Size = UDim2.new(0.5, 0, 0, 28); lbl.Position = UDim2.fromOffset(0, y); lbl.Text = translate(labelKey) .. ": " .. fmt(settings[key]); lbl:SetAttribute("TranslationKey", labelKey); lbl.TextColor3 = Color3.new(1,1,1); lbl.BackgroundTransparency = 1; lbl.Font = Enum.Font.GothamBold; lbl.TextSize = 12; lbl.TextXAlignment = Enum.TextXAlignment.Left
     local track = Instance.new("Frame", parent); track.Size = UDim2.new(0.3, 0, 0, 18); track.Position = UDim2.new(0.55, 0, 0, y + 5); track.BackgroundColor3 = Colors.Dark; Instance.new("UICorner", track).CornerRadius = UDim.new(0, 5)
     local fill = Instance.new("Frame", track); fill.BackgroundColor3 = Colors.Primary; fill.Size = UDim2.new(math.clamp((settings[key] - minVal) / (maxVal - minVal), 0, 1), 0, 1, 0); Instance.new("UICorner", fill).CornerRadius = UDim.new(0, 5)
-    local box = Instance.new("TextBox", parent); box.Size = UDim2.new(0.15, 0, 0, 28); box.Position = UDim2.new(0.85, 0, 0, y); box.Text = string.format("%.2f", settings[key]); box.BackgroundColor3 = Colors.Dark; box.TextColor3 = Color3.new(1,1,1); box.Font = Enum.Font.Gotham; box.TextSize = 11; Instance.new("UICorner", box).CornerRadius = UDim.new(0, 6)
+    local box = Instance.new("TextBox", parent); box.Size = UDim2.new(0.15, 0, 0, 28); box.Position = UDim2.new(0.85, 0, 0, y); box.Text = fmt(settings[key]); box.BackgroundColor3 = Colors.Dark; box.TextColor3 = Color3.new(1,1,1); box.Font = Enum.Font.Gotham; box.TextSize = 11; Instance.new("UICorner", box).CornerRadius = UDim.new(0, 6)
     local drag = false
     local function setVal(v)
-        v = math.clamp(v, minVal, maxVal); settings[key] = v; fill.Size = UDim2.new((v - minVal) / (maxVal - minVal), 0, 1, 0); box.Text = string.format("%.2f", v); lbl.Text = translate(labelKey) .. ": " .. string.format("%.2f", v)
+        v = math.clamp(v, minVal, maxVal); if isInt then v = math.floor(v + 0.5) end; settings[key] = v; fill.Size = UDim2.new((v - minVal) / (maxVal - minVal), 0, 1, 0); box.Text = fmt(v); lbl.Text = translate(labelKey) .. ": " .. fmt(v)
     end
     track.InputBegan:Connect(function(i) if i.UserInputType == Enum.UserInputType.MouseButton1 then drag = true; local r = math.clamp((i.Position.X - track.AbsolutePosition.X) / track.AbsoluteSize.X, 0, 1); setVal(minVal + r * (maxVal - minVal)) end end)
     track.InputEnded:Connect(function(i) if i.UserInputType == Enum.UserInputType.MouseButton1 then drag = false end end)
     Services.UserInput.InputChanged:Connect(function(i) if drag and i.UserInputType == Enum.UserInputType.MouseMovement then local r = math.clamp((i.Position.X - track.AbsolutePosition.X) / track.AbsoluteSize.X, 0, 1); setVal(minVal + r * (maxVal - minVal)) end end)
-    box.FocusLost:Connect(function() local n = tonumber(box.Text); if n then setVal(n) else box.Text = string.format("%.2f", settings[key]) end end)
+    box.FocusLost:Connect(function() local n = tonumber(box.Text); if n then setVal(n) else box.Text = fmt(settings[key]) end end)
 end
 
 local yOff = 5
-for _, pair in ipairs({ {"disableInvisible","Disable invisible blocks"},{"dontBuildInvBlocks","Dont Build InvBlocks"},{"autoClearPreview","Auto-clear preview"},{"showWarnings","Show warnings"},{"savePlayers","Save Players?"},{"saveNPCs","Save NPCs?"},{"saveInvLights","Save InvLights?"},{"loadInvLights","Load InvLights?"},{"skipDuplicates","Skip Duplicates"} }) do
+for _, pair in ipairs({ {"fastUpload","Fast parallel upload"},{"disableInvisible","Disable invisible blocks"},{"dontBuildInvBlocks","Dont Build InvBlocks"},{"autoClearPreview","Auto-clear preview"},{"showWarnings","Show warnings"},{"savePlayers","Save Players?"},{"saveNPCs","Save NPCs?"},{"saveInvLights","Save InvLights?"},{"loadInvLights","Load InvLights?"},{"skipDuplicates","Skip Duplicates"} }) do
     createToggle(SetContent, yOff, pair[1], pair[2]); yOff = yOff + 32
 end
 createSlider(SetContent, yOff, "previewTransparency", "Preview transparency", 0, 1); yOff = yOff + 32
 createSlider(SetContent, yOff, "searchTimeout", "Search timeout (s)", 5, 30); yOff = yOff + 32
 createSlider(SetContent, yOff, "buildDelay", "Build speed (s)", 0.02, 1); yOff = yOff + 32
+createSlider(SetContent, yOff, "parallel", "Parallel jobs", 1, 32, true); yOff = yOff + 32
 
 local langLabel = Instance.new("TextLabel", SetContent); langLabel.Size = UDim2.new(0.4, 0, 0, 28); langLabel.Position = UDim2.fromOffset(0, yOff); langLabel.Text = translate("Language") .. ":"; langLabel:SetAttribute("TranslationKey", "Language"); langLabel.TextColor3 = Color3.new(1,1,1); langLabel.BackgroundTransparency = 1; langLabel.Font = Enum.Font.GothamBold; langLabel.TextSize = 12; langLabel.TextXAlignment = Enum.TextXAlignment.Left
 local langBtn = Instance.new("TextButton", SetContent); langBtn.Size = UDim2.new(0.3, 0, 0, 28); langBtn.Position = UDim2.new(0.7, 0, 0, yOff); langBtn.Text = currentLanguage; langBtn.BackgroundColor3 = Colors.Dark; langBtn.TextColor3 = Color3.new(1,1,1); langBtn.Font = Enum.Font.GothamBold; langBtn.TextSize = 11
@@ -545,7 +548,7 @@ yOff = yOff + 32
 local resetBtn = Instance.new("TextButton", SetContent); resetBtn.Size = UDim2.new(0.48, 0, 0, 32); resetBtn.Position = UDim2.new(0, 0, 0, yOff); resetBtn.Text = translate("Reset settings"); resetBtn:SetAttribute("TranslationKey", "Reset settings"); resetBtn.BackgroundColor3 = Color3.fromRGB(200, 150, 50); resetBtn.TextColor3 = Color3.new(1,1,1); resetBtn.Font = Enum.Font.GothamBold; resetBtn.TextSize = 12
 Instance.new("UICorner", resetBtn).CornerRadius = UDim.new(0, 6)
 resetBtn.MouseButton1Click:Connect(function()
-    settings.disableInvisible = false; settings.dontBuildInvBlocks = false; settings.autoClearPreview = false; settings.showWarnings = true; settings.searchTimeout = 20; settings.buildDelay = 0.05; settings.previewTransparency = 0.5; settings.savePlayers = false; settings.saveNPCs = false; settings.saveInvLights = true; settings.loadInvLights = true; settings.skipDuplicates = false
+    settings.fastUpload = true; settings.parallel = 8; settings.disableInvisible = false; settings.dontBuildInvBlocks = false; settings.autoClearPreview = false; settings.showWarnings = true; settings.searchTimeout = 20; settings.buildDelay = 0.05; settings.previewTransparency = 0.5; settings.savePlayers = false; settings.saveNPCs = false; settings.saveInvLights = true; settings.loadInvLights = true; settings.skipDuplicates = false
     for _, t in ipairs(toggleButtons) do t.btn.Text = settings[t.key] and translate("ON") or translate("OFF"); t.btn.BackgroundColor3 = settings[t.key] and Colors.Success or Colors.Accent end
     showNotification(translate("Settings reset"), 2, Colors.Success)
 end)
@@ -624,8 +627,30 @@ local ClearBoxBtn = zoneBtn("CLEAR BOX", UDim2.fromOffset(0, 169), Colors.Accent
 local InstantSaveBtn = zoneBtn("INSTANT SAVE ALL", UDim2.fromOffset(0, 210), Color3.fromRGB(255, 165, 0))
 
 ClearBoxBtn.MouseButton1Click:Connect(function() SelectionPart.Parent = nil; SelectionOutline.Adornee = nil; cleanupHandles(); Status.Text = translate("Status: Idle"); showNotification("Zone cleared", 1.5, Colors.Accent) end)
-SpawnZ.MouseButton1Click:Connect(function() SelectionPart.Parent = workspace; SelectionPart.CFrame = lp.Character.HumanoidRootPart.CFrame * CFrame.new(0, 0, -10); SelectionOutline.Adornee = SelectionPart; showNotification("Spawn zone created", 1.5, Colors.Success) end)
-MoveZ.MouseButton1Click:Connect(function() SelectionPart.CFrame = lp.Character.HumanoidRootPart.CFrame; showNotification("Zone teleported", 1, Colors.Success) end)
+
+-- [PARCHE A] SpawnZ / MoveZ blindados contra personaje nil
+local function getHRP()
+    local c = lp.Character
+    return c and c:FindFirstChild("HumanoidRootPart")
+end
+
+SpawnZ.MouseButton1Click:Connect(function()
+    local hrp = getHRP()
+    if not hrp then showNotification("Character not ready", 2, Colors.Accent); return end
+    SelectionPart.Parent = workspace
+    SelectionPart.CFrame = hrp.CFrame * CFrame.new(0, 0, -10)
+    SelectionOutline.Adornee = SelectionPart
+    showNotification("Spawn zone created", 1.5, Colors.Success)
+end)
+
+MoveZ.MouseButton1Click:Connect(function()
+    local hrp = getHRP()
+    if not hrp then showNotification("Character not ready", 2, Colors.Accent); return end
+    if not SelectionPart.Parent then showNotification(translate("Spawn zone first!"), 2, Colors.Accent); return end
+    SelectionPart.CFrame = hrp.CFrame
+    showNotification("Zone teleported", 1, Colors.Success)
+end)
+
 ResizeZ.MouseButton1Click:Connect(function() activateZoneScale(); Status.Text = translate("Resize Active") end)
 
 local function extractLightData(p)
@@ -657,67 +682,155 @@ local function makeLightBlockEntry(p, lightData, format)
     end
 end
 
+-- [PARCHE B] Guardado blindado (Players / NPCs / zona / instant)
+local function notify(...) task.spawn(showNotification, ...) end
+
+local function sanitizeName(n)
+    n = tostring(n or "")
+    n = n:gsub("[\\/:*?\"<>|%c]", "")
+    n = n:gsub("^%s+", ""):gsub("%s+$", "")
+    n = n:sub(1, 60)
+    return n ~= "" and n or "Map"
+end
+
 local function saveFile(saveName, data, successMsg)
-    local json = Services.Http:JSONEncode(data)
+    if not writefile then
+        Status.Text = translate("Error saving file. Try again."); notify("writefile not supported", 2, Colors.Accent)
+        return false
+    end
+    saveName = sanitizeName(saveName)
+    local okEnc, json = pcall(function() return Services.Http:JSONEncode(data) end)
+    if not okEnc or type(json) ~= "string" then
+        warn("JSONEncode failed: " .. tostring(json))
+        Status.Text = translate("Error saving file. Try again."); notify("Error saving", 2, Colors.Accent)
+        return false
+    end
     local filePath = folderPath .. saveName .. ".json"
     local saved = false
     for attempt = 1, 3 do
-        local success, err = pcall(function() writefile(filePath, json) end)
-        if success then saved = true; break
-        else warn("Error saving (attempt "..attempt.."): "..tostring(err)); task.wait(0.5) end
+        local ok, err = pcall(writefile, filePath, json)
+        if ok then saved = true; break end
+        warn("Error saving (attempt " .. attempt .. "): " .. tostring(err)); task.wait(0.5)
     end
     if saved then
-        Status.Text = translate("Saved: ") .. #data .. " " .. translate("parts (size: ") .. string.format("%.1f", #json/1024) .. " " .. translate("KB)")
-        showNotification(successMsg or ("Map saved: " .. saveName), 2, Colors.Success)
+        Status.Text = translate("Saved: ") .. #data .. " " .. translate("parts (size: ") .. string.format("%.1f", #json / 1024) .. " " .. translate("KB)")
+        notify(successMsg or ("Map saved: " .. saveName), 2, Colors.Success)
     else
-        Status.Text = translate("Error saving file. Try again."); showNotification("Error saving", 2, Colors.Accent)
+        Status.Text = translate("Error saving file. Try again."); notify("Error saving", 2, Colors.Accent)
+    end
+    return saved
+end
+
+-- Sube por los ancestros hasta encontrar un Model con Humanoid (personaje/NPC).
+local function getHumanoidModel(part, cache)
+    local cur = part.Parent
+    while cur and cur ~= workspace do
+        if cur:IsA("Model") then
+            local m = cache[cur]
+            if m == nil then
+                m = cur:FindFirstChildOfClass("Humanoid") and cur or false
+                cache[cur] = m
+            end
+            if m then return m end
+        end
+        cur = cur.Parent
+    end
+    return nil
+end
+
+-- Recolector único: respeta savePlayers / saveNPCs, sin duplicados.
+-- root: contenedor a escanear. inBox: función opcional de filtro espacial.
+local function collectParts(root, inBox)
+    local list, seen, cache, countedChars = {}, {}, {}, {}
+    local stats = { players = 0, npcs = 0, skippedChars = 0 }
+    local camera = workspace.CurrentCamera
+
+    local function scan(container, onlyChars)
+        for _, p in ipairs(container:GetDescendants()) do
+            if not p:IsA("BasePart") or seen[p] then continue end
+            if p == SelectionPart or p.Name == "RMS_BoundingBox"
+                or p:IsDescendantOf(PreviewFolder) or (camera and p:IsDescendantOf(camera)) then continue end
+
+            local hm = getHumanoidModel(p, cache)
+            local kind
+            if hm then
+                if p.Name == "HumanoidRootPart" then continue end
+                local plr = Services.Players:GetPlayerFromCharacter(hm)
+                kind = plr and "players" or "npcs"
+                if (plr and not settings.savePlayers) or (not plr and not settings.saveNPCs) then
+                    stats.skippedChars += 1; continue
+                end
+            elseif onlyChars then
+                continue
+            end
+
+            if inBox and not inBox(p) then continue end
+            seen[p] = true
+            table.insert(list, p)
+            if kind and not countedChars[hm] then countedChars[hm] = true; stats[kind] += 1 end
+        end
+    end
+
+    scan(root, false)
+    -- Si el root es un modelo de build, los personajes viven en workspace: escanearlos aparte.
+    if root ~= workspace and (settings.savePlayers or settings.saveNPCs) then scan(workspace, true) end
+    return list, stats
+end
+
+local function appendEntries(data, p, format)
+    local lightData = extractLightData(p)
+    local pType = getPiggyBlockType(p)
+    if lightData and pType ~= "Invisible" and pType ~= "InvisibleLight" then
+        table.insert(data, serializePart(p, format, pType, lightData, false))
+        table.insert(data, makeLightBlockEntry(p, lightData, format))
+    else
+        table.insert(data, serializePart(p, format, pType, lightData, true))
+    end
+end
+
+local function buildSaveData(parts, format)
+    local data, failed = {}, 0
+    for i, p in ipairs(parts) do
+        if not pcall(appendEntries, data, p, format) then failed += 1 end
+        if i % 400 == 0 then task.wait() end
+    end
+    return data, failed
+end
+
+local function runSave(saveName, format, root, inBox, msg)
+    local parts, stats = collectParts(root, inBox)
+    if #parts == 0 then
+        Status.Text = translate("No data to upload"); notify("Nothing to save", 2, Colors.Accent)
+        return
+    end
+    local data, failed = buildSaveData(parts, format)
+    if #data == 0 then
+        Status.Text = translate("Error saving file. Try again."); notify("Nothing serialized", 2, Colors.Accent)
+        return
+    end
+    if saveFile(saveName, data, msg) then
+        Status.Text = Status.Text .. string.format("\nPlayers: %d | NPCs: %d | fails: %d", stats.players, stats.npcs, failed)
     end
 end
 
 SaveZ.MouseButton1Click:Connect(function()
-    if not SelectionPart.Parent then Status.Text = translate("Spawn zone first!"); showNotification(translate("Spawn zone first!"), 2, Colors.Accent); return end
+    if not SelectionPart.Parent then
+        Status.Text = translate("Spawn zone first!"); notify(translate("Spawn zone first!"), 2, Colors.Accent); return
+    end
     openFileManager("SAVE", "NewMap", function(saveName, format)
-        local data = {}; local cf, sz = SelectionPart.CFrame, SelectionPart.Size
-        local root = workspace:FindFirstChild("LoadedMap") or workspace:FindFirstChild("BuildModel") or workspace
-        if not root then Status.Text = "No BuildModel/LoadedMap found"; return end
-        for _, obj in ipairs(root:GetChildren()) do
-            for _, p in ipairs(obj:GetDescendants()) do
-                if p:IsA("BasePart") and not p:IsDescendantOf(lp.Character) and p ~= SelectionPart then
-                    local lpPos = cf:PointToObjectSpace(p.Position)
-                    if math.abs(lpPos.X) <= sz.X/2 and math.abs(lpPos.Y) <= sz.Y/2 and math.abs(lpPos.Z) <= sz.Z/2 then
-                        local lightData = extractLightData(p); local pType = getPiggyBlockType(p)
-                        if pType ~= "Invisible" and pType ~= "InvisibleLight" and lightData then
-                            table.insert(data, serializePart(p, format, pType, lightData, false)); table.insert(data, makeLightBlockEntry(p, lightData, format))
-                        else
-                            table.insert(data, serializePart(p, format, pType, lightData, true))
-                        end
-                    end
-                end
-            end
+        local cf, half = SelectionPart.CFrame, SelectionPart.Size / 2
+        local function inBox(p)
+            local l = cf:PointToObjectSpace(p.Position)
+            return math.abs(l.X) <= half.X and math.abs(l.Y) <= half.Y and math.abs(l.Z) <= half.Z
         end
-        saveFile(saveName, data)
+        local root = workspace:FindFirstChild("LoadedMap") or workspace:FindFirstChild("BuildModel") or workspace
+        runSave(saveName, format, root, inBox)
     end)
 end)
 
 InstantSaveBtn.MouseButton1Click:Connect(function()
     openFileManager("SAVE", "AllBlocks_Instant", function(saveName, format)
-        local data = {}; local allParts = {}
-        for _, v in ipairs(workspace:GetDescendants()) do
-            if v:IsA("BasePart") and not v:IsDescendantOf(lp.Character) and v ~= SelectionPart and not v:IsDescendantOf(PreviewFolder) then
-                table.insert(allParts, v)
-            end
-        end
-        if settings.savePlayers then for _, player in ipairs(Services.Players:GetPlayers()) do if player.Character then for _, v in ipairs(player.Character:GetDescendants()) do if v:IsA("BasePart") then table.insert(allParts, v) end end end end end
-        if settings.saveNPCs then for _, obj in ipairs(workspace:GetDescendants()) do if obj:IsA("Model") and obj:FindFirstChildOfClass("Humanoid") and not Services.Players:GetPlayerFromCharacter(obj) then for _, v in ipairs(obj:GetDescendants()) do if v:IsA("BasePart") then table.insert(allParts, v) end end end end end
-        for _, p in ipairs(allParts) do
-            local lightData = extractLightData(p); local pType = getPiggyBlockType(p)
-            if pType ~= "Invisible" and pType ~= "InvisibleLight" and lightData then
-                table.insert(data, serializePart(p, format, pType, lightData, false)); table.insert(data, makeLightBlockEntry(p, lightData, format))
-            else
-                table.insert(data, serializePart(p, format, pType, lightData, true))
-            end
-        end
-        saveFile(saveName, data, translate("Instant Save Complete") .. " (" .. saveName .. ")")
+        runSave(saveName, format, workspace, nil, translate("Instant Save Complete") .. " (" .. sanitizeName(saveName) .. ")")
     end)
 end)
 
@@ -826,141 +939,425 @@ end)
 
 ClearPrevBtn.MouseButton1Click:Connect(function() PreviewFolder:ClearAllChildren(); currentPreviewModel = nil; cleanupHandles(); Status.Text = translate("Status: Idle"); showNotification("Preview cleared", 1.5, Colors.Accent) end)
 
-local UPDATE_INTERVAL = 10
+-- ===================== FAST / PARALLEL UPLOAD =====================
+local uploadRunning = false
 UploadBtn.MouseButton1Click:Connect(function()
-    if not currentPreviewModel or #currentPreviewModel:GetChildren() == 0 then Status.Text = translate("Error: No preview active"); showNotification("No preview active", 2, Colors.Accent); return end
+    if uploadRunning then notify("Upload already running", 2, Colors.Accent); return end
+    if not currentPreviewModel or #currentPreviewModel:GetChildren() == 0 then Status.Text = translate("Error: No preview active"); notify("No preview active", 2, Colors.Accent); return end
     uploadCancelFlag = false; loadAssets()
     local remotes = getRemotes(); local pb, cr, cm, ubs = remotes.PlaceBlock, remotes.CommitResize, remotes.CommitMove, remotes.UpdateBlockSettings
-    if not pb or not cr or not cm then Status.Text = translate("Error: Remotes not found"); showNotification("Remotes not found", 2, Colors.Accent); return end
+    if not pb or not cr or not cm then Status.Text = translate("Error: Remotes not found"); notify("Remotes not found", 2, Colors.Accent); return end
     local file = folderPath .. MapInputBtn.Text .. ".json"
-    if not isfile(file) then Status.Text = translate("File not found"); showNotification("File not found", 2, Colors.Accent); return end
+    if not isfile(file) then Status.Text = translate("File not found"); notify("File not found", 2, Colors.Accent); return end
+    local okJ, rawData = pcall(function() return Services.Http:JSONDecode(readfile(file)) end)
+    if not okJ or type(rawData) ~= "table" then Status.Text = translate("File not found"); notify("Invalid map file", 2, Colors.Accent); return end
+    local blocksData = rawData.blocks or rawData
+    local total = #blocksData
+    if total == 0 then Status.Text = translate("No data to upload"); return end
 
-    local rawData = Services.Http:JSONDecode(readfile(file)); cleanupHandles(); ProgressFrame.Visible = true; Fill.Size = UDim2.new(0, 0, 0, 12)
-    local blocksData = rawData.blocks or rawData; local total = #blocksData
-    if total == 0 then ProgressFrame.Visible = false; Status.Text = translate("No data to upload"); return end
+    uploadRunning = true
+    local function findRoot() return workspace:FindFirstChild("BuildModel") or workspace:FindFirstChild("LoadedMap") end
+    local root = findRoot()
+    if not root then
+        Status.Text = "Waiting for BuildModel..."
+        local t0 = tick()
+        repeat task.wait(0.25); root = findRoot() until root or tick() - t0 > 5
+    end
+    local previewModel = currentPreviewModel
+    if not root or not previewModel then
+        uploadRunning = false
+        Status.Text = root and translate("Error: No preview active") or "BuildModel not found"
+        notify(root and "No preview active" or "BuildModel/LoadedMap not found", 2, Colors.Accent)
+        return
+    end
 
-    local startTime = tick(); local processed, failedCount, skippedCount = 0, 0, 0
-    local searchTimeout = settings.searchTimeout or 20
-    local currentDelay = settings.buildDelay or 0.05
-    local minDelay = 0.03
-    local maxDelay = 0.5
-    local blocksThisSecond = 0
-    local lastSecondCheck = tick()
+    cleanupHandles(); ProgressFrame.Visible = true; Fill.Size = UDim2.new(0, 0, 0, 12); ProgressText.Text = "Preparing..."
 
-    local function findPlacedBlock(spawnPos, maxAttempts)
-        local attempts = 0
-        while attempts < maxAttempts and not uploadCancelFlag do
-            attempts = attempts + 1; local bm = workspace:FindFirstChild("BuildModel") or workspace:FindFirstChild("LoadedMap")
-            if bm then for _, v in ipairs(bm:GetChildren()) do if (v:GetPivot().Position - spawnPos).Magnitude < 5 then return v end end end
-            task.wait(0.5)
+    -- ---------- configuración (snapshot) ----------
+    local fast = settings.fastUpload and true or false
+    local maxConc = fast and math.clamp(math.floor(settings.parallel or 8), 1, 32) or 1
+    local conc = math.min(4, maxConc)
+    local searchTimeout = math.max(2, settings.searchTimeout or 20)
+    local placeTimeout = searchTimeout
+    local baseDelay = settings.buildDelay or 0.05
+    local delay = baseDelay
+
+    -- ---------- estado compartido ----------
+    local claimed, fresh, reasons, permanent, failedSet = {}, {}, {}, {}, {}
+    local inflight = 0
+    local high, spawnN, highNote = true, 0, nil
+    local placedByType, forcingType, lockedTypes, missingTpl = {}, {}, {}, {}
+    local posBad, sizeBad, adoptedCount = 0, 0, 0
+    local conn = root.ChildAdded:Connect(function(c) fresh[#fresh + 1] = c end)
+
+    -- ---------- utilidades ----------
+    local function refPart(inst)
+        if inst:IsA("BasePart") then return inst end
+        return inst:FindFirstChild("ColorPart") or inst:FindFirstChildWhichIsA("BasePart", true)
+    end
+    local function countParts(inst)
+        local n = inst:IsA("BasePart") and 1 or 0
+        for _, v in ipairs(inst:GetDescendants()) do if v:IsA("BasePart") then n = n + 1 end end
+        return n
+    end
+    local function keyOf(name, pos)
+        return string.format("%s|%d|%d|%d", name, math.floor(pos.X * 4 + 0.5), math.floor(pos.Y * 4 + 0.5), math.floor(pos.Z * 4 + 0.5))
+    end
+    local function getTemplate(bType)
+        local t = Sustitutos["Standard"]
+        if bType == "NoClip" then t = Sustitutos["NoclipBasic"] or Sustitutos["NoClipEvent"] or t
+        elseif bType == "Cylinder" then t = Sustitutos["Cylinder"] or t
+        elseif bType == "Transparent" then t = Sustitutos["Transparent"] or t
+        elseif bType == "Invisible" then t = Sustitutos["Invisible"] or t
+        elseif bType == "InvisibleLight" then t = Sustitutos["InvisibleLight"] or Sustitutos["Invisible"] or t
+        elseif bType == "Sphere" then t = Sustitutos["Sphere"] or t
+        elseif bType == "Wedge" then t = Sustitutos["Wedge"] or t end
+        return t
+    end
+
+    -- Bloques ya existentes en el build (para adoptar / omitir duplicados)
+    local existing = {}
+    for _, c in ipairs(root:GetChildren()) do
+        local rp = (c:IsA("Model") or c:IsA("BasePart")) and refPart(c)
+        if rp then
+            local k = keyOf(c.Name, rp.Position)
+            existing[k] = existing[k] or {}
+            table.insert(existing[k], c)
+        end
+    end
+
+    -- ---------- reclamo de bloques nuevos ----------
+    local function claim(match, timeout, fallback)
+        local t0 = tick()
+        while true do
+            local j = 1
+            local elapsed = tick() - t0
+            while j <= #fresh do
+                local c = fresh[j]
+                if not c.Parent or claimed[c] then
+                    table.remove(fresh, j)
+                else
+                    local okM, isM = pcall(match, c)
+                    if not (okM and isM) and fallback and elapsed > 0.4 then okM, isM = pcall(fallback, c) end
+                    if okM and isM then table.remove(fresh, j); claimed[c] = true; return c end
+                    j = j + 1
+                end
+            end
+            if uploadCancelFlag or tick() - t0 >= timeout then return nil end
+            task.wait(0.03)
+        end
+    end
+
+    local function invokePlace(template, cf, bc, mat, match, fallback, setReason)
+        for attempt = 1, 2 do
+            if uploadCancelFlag then setReason("cancelled"); return nil end
+            local okI, ret = pcall(function() return pb:InvokeServer(template, cf, bc, mat) end)
+            if okI then
+                if typeof(ret) == "Instance" and ret.Parent == root and not claimed[ret] then claimed[ret] = true; return ret end
+                local inst = claim(match, placeTimeout, fallback)
+                if not inst then setReason("PlaceBlock returned " .. tostring(ret) .. " (" .. typeof(ret) .. ") but no new block appeared in " .. placeTimeout .. "s") end
+                return inst
+            end
+            setReason("PlaceBlock error: " .. tostring(ret))
+            task.wait(0.3)
         end
         return nil
     end
 
-    task.spawn(function()
-        for i = 1, total do
-            if uploadCancelFlag then Status.Text = translate("Upload Cancelled by user"); ProgressFrame.Visible = false; return end
-            local d = blocksData[i]
-            if not d then processed = processed + 1; failedCount = failedCount + 1; continue end
-            if settings.dontBuildInvBlocks and d.pt == "Invisible" then skippedCount = skippedCount + 1; processed = processed + 1; continue end
-            if not settings.loadInvLights and d.pt == "InvisibleLight" then skippedCount = skippedCount + 1; processed = processed + 1; continue end
+    -- ---------- procesa un bloque: devuelve ok, kind ("skip" | "perm" | nil) ----------
+    local function processEntry(i)
+        local function setReason(r) reasons[i] = r end
+        local d = blocksData[i]
+        local bType = d.pt or "Normal"
+        local prev = previewModel:FindFirstChild(tostring(i))
+        if not prev then setReason("preview part missing"); return false, "perm" end
+        local tpl = getTemplate(bType)
+        if not tpl then missingTpl[bType] = true; setReason("no template for " .. bType); return false, "perm" end
 
-            local s, c, mat, light, bType = d.s or {1,1,1}, d.c or {1,1,1}, d.m or "SmoothPlastic", d.light, d.pt or "Normal"
-            local template = Sustitutos["Standard"]
-            if bType == "NoClip" then template = Sustitutos["NoclipBasic"] or Sustitutos["NoClipEvent"] or template
-            elseif bType == "Cylinder" then template = Sustitutos["Cylinder"] or template
-            elseif bType == "Transparent" then template = Sustitutos["Transparent"] or template
-            elseif bType == "Invisible" or bType == "InvisibleLight" then template = (bType == "InvisibleLight" and Sustitutos["InvisibleLight"]) or Sustitutos["Invisible"] or template
-            elseif bType == "Sphere" then template = Sustitutos["Sphere"] or template
-            elseif bType == "Wedge" then template = Sustitutos["Wedge"] or template end
+        local tPosCF = prev.CFrame
+        local finalSize = Vector3.new(unpack(d.s or {1, 1, 1}))
+        local brickColor = getBestBrickColor(Color3.new(unpack(d.c or {1, 1, 1})))
+        local material = Enum.Material[d.m or "SmoothPlastic"] or Enum.Material.SmoothPlastic
+        local light = d.light
+        local isInv = (bType == "Invisible" or bType == "InvisibleLight")
 
-            if not template then template = Sustitutos["Standard"]; if not template then processed = processed + 1; failedCount = failedCount + 1; continue end end
-            local prevPart = currentPreviewModel:FindFirstChild(tostring(i))
-            if not prevPart then processed = processed + 1; failedCount = failedCount + 1; continue end
-
-            local tPosCF = prevPart.CFrame; local finalPos = tPosCF.Position
-            local spawnPos = Vector3.new(finalPos.X, 4000, finalPos.Z); local finalSize = Vector3.new(unpack(s))
-            local color = Color3.new(unpack(c)); local material = Enum.Material[mat] or Enum.Material.SmoothPlastic; local brickColor = getBestBrickColor(color)
-
-            if settings.skipDuplicates then
-                local existing = nil
-                pcall(function()
-                    local region = Region3.new(finalPos - Vector3.new(0.5,0.5,0.5), finalPos + Vector3.new(0.5,0.5,0.5))
-                    for _, part in ipairs(workspace:FindPartsInRegion3(region, nil, math.huge)) do
-                        if part:IsA("BasePart") and not part:IsDescendantOf(lp.Character) then existing = part; break end
-                    end
-                end)
-                if existing then processed = processed + 1; skippedCount = skippedCount + 1; prevPart:Destroy(); continue end
+        local inst = nil
+        local lst = existing[keyOf(tpl.Name, tPosCF.Position)]
+        if lst and #lst > 0 then
+            if settings.skipDuplicates then prev:Destroy(); return false, "skip" end
+            while #lst > 0 and not inst do
+                local cand = table.remove(lst)
+                if cand.Parent and not claimed[cand] then inst = cand; claimed[cand] = true; adoptedCount = adoptedCount + 1 end
             end
-
-            local placed = false
-            local reqStart = tick()
-            for attempt = 1, 3 do
-                if uploadCancelFlag then break end
-                local success = pcall(function() pb:InvokeServer(template, CFrame.new(spawnPos), brickColor, material) end)
-                if success then placed = true; break else task.wait(0.5) end
-            end
-
-            if not placed then processed = processed + 1; failedCount = failedCount + 1; continue end
-            local currentBlock = findPlacedBlock(spawnPos, math.floor(searchTimeout / 0.5))
-
-            if currentBlock then
-                if bType == "Invisible" or bType == "InvisibleLight" then
-                    pcall(function() cm:InvokeServer(currentBlock, tPosCF) end)
-                    for _, part in ipairs(currentBlock:GetDescendants()) do
-                        if part:IsA("BasePart") then local partCF = part.CFrame; pcall(function() cr:InvokeServer(currentBlock, {part, partCF, finalSize}) end) end
-                    end
-                    if bType == "InvisibleLight" and ubs and light then
-                        pcall(function() ubs:InvokeServer(currentBlock, {["R"] = light.R or 255,["G"] = light.G or 255,["B"] = light.B or 255,["Brightness"] = light.Brightness or 2,["Range"] = light.Range or 13}) end)
-                    end
-                else
-                    local cp = currentBlock:FindFirstChild("ColorPart") or currentBlock:FindFirstChildOfClass("BasePart")
-                    if cp then pcall(function() cr:InvokeServer(currentBlock, {cp, tPosCF, finalSize}) end) end
-                end
-                prevPart:Destroy()
-            else
-                failedCount = failedCount + 1
-            end
-
-            processed = processed + 1
-            local processTime = tick() - reqStart
-            blocksThisSecond = blocksThisSecond + 1
-            
-            if processTime > (currentDelay * 1.5) then
-                currentDelay = math.min(currentDelay + 0.01, maxDelay)
-            elseif processTime < (currentDelay * 0.8) then
-                currentDelay = math.max(currentDelay - 0.005, minDelay)
-            end
-
-            local now = tick()
-            if now - lastSecondCheck >= 1.0 then
-                if blocksThisSecond > 25 then
-                    currentDelay = math.min(currentDelay + 0.05, maxDelay)
-                end
-                blocksThisSecond = 0
-                lastSecondCheck = now
-            end
-
-            if processed % UPDATE_INTERVAL == 0 or processed == total then
-                if uploadCancelFlag then Status.Text = translate("Upload Cancelled by user"); ProgressFrame.Visible = false; return end
-                local percent = processed / total
-                local elapsed = tick() - startTime
-                local remaining = (processed < total) and ((elapsed / processed) * (total - processed)) or 0
-                local bps = math.floor(1 / math.max(currentDelay, 0.001))
-                
-                Fill.Size = UDim2.new(percent, 0, 0, 12)
-                ProgressText.Text = string.format("%s %d%% | BPS: %d | Est: %s | fails:%d", translate("Blocks:"), math.floor(percent*100), bps, formatTime(remaining), failedCount)
-                Status.Text = translate("Blocks: ") .. processed .. "/" .. total .. translate(" (fails: ") .. failedCount .. ")"
-                task.wait()
-            end
-
-            task.wait(currentDelay)
         end
 
+        if not inst then
+            local spawnCF = CFrame.new(tPosCF.X, 4000, tPosCF.Z)
+            if high then
+                spawnCF = CFrame.new(tPosCF.X, 4000 + (spawnN % 40) * 12, tPosCF.Z)
+                spawnN = spawnN + 1
+            else
+                spawnCF = tPosCF
+            end
+            local function tryPlace(scf)
+                local sp = scf.Position
+                return invokePlace(tpl, scf, brickColor, material, function(ch)
+                    return (ch:GetPivot().Position - sp).Magnitude < 5
+                end, function() return inflight <= 1 end, setReason)
+            end
+
+            while forcingType[bType] do task.wait(0.1) end
+            if lockedTypes[bType] then return false, "skip" end
+            inst = tryPlace(spawnCF)
+            if not inst then
+                if uploadCancelFlag then return false end
+                if forcingType[bType] then
+                    while forcingType[bType] do task.wait(0.1) end
+                    if lockedTypes[bType] then return false, "skip" end
+                    return false
+                elseif (placedByType[bType] or 0) == 0 then
+                    forcingType[bType] = true
+                    local firstReason = reasons[i]
+                    for force = 1, 3 do
+                        if uploadCancelFlag then break end
+                        Status.Text = "Forcing '" .. bType .. "' (" .. force .. "/3)..."
+                        task.wait(1)
+                        local fcf = (force == 1) and tPosCF or CFrame.new(tPosCF.X, 4400 + force * 60, tPosCF.Z)
+                        inst = tryPlace(fcf)
+                        if inst then break end
+                    end
+                    forcingType[bType] = nil
+                    if not inst then
+                        if uploadCancelFlag then return false end
+                        lockedTypes[bType] = firstReason or "unknown"
+                        notify("Not obtainable, skipped: " .. bType, 3, Colors.Accent)
+                        return false, "skip"
+                    end
+                else
+                    return false
+                end
+            end
+        end
+        placedByType[bType] = (placedByType[bType] or 0) + 1
+
+        -- esperar a que el bloque replique completo
+        do
+            local need, t0 = countParts(tpl), tick()
+            while (not refPart(inst) or countParts(inst) < need) and tick() - t0 < 1.5 do task.wait(0.03) end
+        end
+        if not refPart(inst) then setReason("placed block has no parts"); return false end
+
+        local function noteHighFailure()
+            local rp = refPart(inst)
+            if high and rp and rp.Position.Y > 3000 then
+                high = false; maxConc = 1; conc = 1
+                highNote = "Block did not move from spawn height: switched to direct placement (1 job)"
+            end
+        end
+
+        if isInv then
+            local function pivotOk() return (inst:GetPivot().Position - tPosCF.Position).Magnitude <= 0.2 end
+            for try = 1, 2 do
+                if pivotOk() then break end
+                pcall(function() cm:InvokeServer(inst, tPosCF) end)
+                local t0 = tick()
+                while not pivotOk() and tick() - t0 < 0.8 do task.wait(0.03) end
+            end
+            if not pivotOk() then posBad = posBad + 1; noteHighFailure() end
+            local function sizesOk()
+                for _, part in ipairs(inst:GetDescendants()) do
+                    if part:IsA("BasePart") and (part.Size - finalSize).Magnitude > 0.05 then return false end
+                end
+                return true
+            end
+            for try = 1, 2 do
+                if sizesOk() then break end
+                for _, part in ipairs(inst:GetDescendants()) do
+                    if part:IsA("BasePart") then local partCF = part.CFrame; pcall(function() cr:InvokeServer(inst, {part, partCF, finalSize}) end) end
+                end
+                local t0 = tick()
+                while not sizesOk() and tick() - t0 < 0.7 do task.wait(0.03) end
+            end
+            if not sizesOk() then sizeBad = sizeBad + 1 end
+            if bType == "InvisibleLight" and ubs and light then
+                pcall(function() ubs:InvokeServer(inst, {["R"] = light.R or 255, ["G"] = light.G or 255, ["B"] = light.B or 255, ["Brightness"] = light.Brightness or 2, ["Range"] = light.Range or 13}) end)
+            end
+        else
+            local function atTarget()
+                local p = refPart(inst); if not p then return false end
+                local pv = p.CFrame
+                return (pv.Position - tPosCF.Position).Magnitude <= 0.2 and pv.LookVector:Dot(tPosCF.LookVector) > 0.999 and pv.UpVector:Dot(tPosCF.UpVector) > 0.999
+            end
+            local function sizeOk() local p = refPart(inst); return p ~= nil and (p.Size - finalSize).Magnitude <= 0.05 end
+            for try = 1, 2 do
+                if atTarget() and sizeOk() then break end
+                local p = refPart(inst)
+                if p then pcall(function() cr:InvokeServer(inst, {p, tPosCF, finalSize}) end) end
+                local t0 = tick()
+                while not (atTarget() and sizeOk()) and tick() - t0 < 0.8 do task.wait(0.03) end
+                if not atTarget() and try == 1 then
+                    pcall(function() cm:InvokeServer(inst, tPosCF) end)
+                    task.wait(0.1)
+                end
+            end
+            if not atTarget() then posBad = posBad + 1; noteHighFailure() end
+            if not sizeOk() then sizeBad = sizeBad + 1 end
+        end
+
+        if prev.Parent then prev:Destroy() end
+        return true
+    end
+
+    -- ---------- ejecución ----------
+    local function runUpload()
+        local startTime = tick()
+        local todo, skippedCount, failedCount, placedCount, doneN = {}, 0, 0, 0, 0
+        for i = 1, total do
+            local d = blocksData[i]
+            if type(d) ~= "table" or not d.p or not d.s then
+                failedCount = failedCount + 1; reasons[i] = "bad entry"; failedSet[i] = true; permanent[i] = true
+            elseif settings.dontBuildInvBlocks and d.pt == "Invisible" then
+                skippedCount = skippedCount + 1
+            elseif not settings.loadInvLights and d.pt == "InvisibleLight" then
+                skippedCount = skippedCount + 1
+            else
+                todo[#todo + 1] = i
+            end
+        end
+        local work = #todo
+        local preDone = skippedCount + failedCount
+        local failedList, consec, aborted, okStreak = {}, 0, false, 0
+        local nextK = 1
+        local winFail, winTotal = 0, 0
+        local lastUI = 0
+        local skippedLocked = 0
+
+        local function progress(force)
+            local now = tick()
+            if not force and now - lastUI < 0.15 then return end
+            lastUI = now
+            local processed = preDone + doneN
+            local percent = math.clamp(processed / total, 0, 1)
+            local elapsed = now - startTime
+            local rate = doneN / math.max(elapsed, 0.001)
+            local remaining = (doneN > 0 and rate > 0) and ((work - doneN) / rate) or 0
+            Fill.Size = UDim2.new(percent, 0, 0, 12)
+            if not uploadCancelFlag then
+                ProgressText.Text = string.format("%s %d%% | BPS: %.1f | Est: %s | fails:%d | x%d", translate("Blocks:"), math.floor(percent * 100), rate, formatTime(remaining), failedCount, conc)
+                if next(forcingType) == nil then
+                    Status.Text = translate("Blocks: ") .. processed .. "/" .. total .. translate(" (fails: ") .. failedCount .. ")"
+                end
+            end
+        end
+
+        while nextK <= work or inflight > 0 do
+            if uploadCancelFlag or aborted then
+                if inflight == 0 then break end
+            else
+                while inflight < conc and nextK <= work do
+                    local i = todo[nextK]; nextK = nextK + 1; inflight = inflight + 1
+                    task.spawn(function()
+                        local okR, a, b = pcall(processEntry, i)
+                        doneN = doneN + 1
+                        local okA = okR and a
+                        local kind = okR and b or nil
+                        if not okR then reasons[i] = "script error: " .. tostring(a) end
+                        winTotal = winTotal + 1
+                        if kind == "skip" then
+                            skippedCount = skippedCount + 1; skippedLocked = skippedLocked + 1
+                        elseif okA then
+                            placedCount = placedCount + 1; consec = 0
+                            if not fast then
+                                okStreak = okStreak + 1
+                                if okStreak >= 8 then delay = math.max(baseDelay, delay * 0.7); okStreak = 0 end
+                            end
+                        else
+                            failedCount = failedCount + 1; failedSet[i] = true
+                            if kind == "perm" then permanent[i] = true else failedList[#failedList + 1] = i end
+                            winFail = winFail + 1
+                            if not fast then
+                                okStreak = 0
+                                if not permanent[i] then delay = math.min(math.max(delay * 2, 0.15), 0.6) end
+                            end
+                            if not permanent[i] and not uploadCancelFlag then
+                                consec = consec + 1
+                                if consec >= 6 and conc > 2 then
+                                    conc = math.max(2, math.floor(conc / 2)); consec = 0
+                                elseif consec >= 12 then
+                                    aborted = true
+                                end
+                            end
+                        end
+                        if fast and winTotal >= 40 then
+                            if winFail == 0 then conc = math.min(conc + 2, maxConc)
+                            elseif winFail * 10 > winTotal then conc = math.max(2, math.min(maxConc, math.floor(conc / 2))) end
+                            winFail, winTotal = 0, 0
+                        end
+                        if not fast and delay > 0.001 and kind ~= "skip" then task.wait(delay) end
+                        inflight = inflight - 1
+                    end)
+                end
+            end
+            progress(false)
+            task.wait(fast and 0.1 or 0.02)
+        end
+        conc = math.max(conc, 1)
+
+        -- reintento de fallidos (secuencial)
+        if #failedList > 0 and not uploadCancelFlag and not aborted then
+            ProgressText.Text = "Retrying " .. #failedList .. " failed..."
+            task.wait(1.5)
+            placeTimeout = math.min(searchTimeout, 6)
+            for _, i in ipairs(failedList) do
+                if uploadCancelFlag then break end
+                if not permanent[i] then
+                    local okR, a, b = pcall(processEntry, i)
+                    if okR and a then
+                        placedCount = placedCount + 1; failedCount = failedCount - 1; failedSet[i] = nil
+                    elseif okR and b == "skip" then
+                        failedCount = failedCount - 1; skippedCount = skippedCount + 1; failedSet[i] = nil
+                    elseif not okR then
+                        reasons[i] = "script error: " .. tostring(a)
+                    end
+                    task.wait(math.max(delay, 0.2))
+                end
+            end
+        end
+        progress(true)
+
         if uploadCancelFlag then Status.Text = translate("Upload Cancelled by user"); ProgressFrame.Visible = false; return end
-        Status.Text = translate("Upload Finished") .. " (" .. total .. ", fails: " .. failedCount .. ", skipped: " .. skippedCount .. ")"
-        showNotification("Upload finished! " .. total .. " blocks", 3, Colors.Success)
-        if settings.autoClearPreview then PreviewFolder:ClearAllChildren(); currentPreviewModel = nil; cleanupHandles() end
+
+        local shown = 0
+        for i = 1, total do
+            if failedSet[i] and reasons[i] and shown < 5 then
+                warn("[Upload] block " .. i .. ": " .. tostring(reasons[i])); shown = shown + 1
+            end
+        end
+        for bType, why in pairs(lockedTypes) do warn("[Upload] type '" .. bType .. "' not obtainable: " .. tostring(why)) end
+        for bType in pairs(missingTpl) do warn("[Upload] missing template for type '" .. bType .. "'") end
+        if highNote then warn("[Upload] " .. highNote) end
+        if posBad > 0 or sizeBad > 0 then warn("[Upload] position mismatches: " .. posBad .. ", size mismatches: " .. sizeBad) end
+
+        if aborted then
+            Status.Text = "Aborted: too many consecutive failures (fails: " .. failedCount .. ")"
+            notify("Upload aborted: too many failures. See console (F9).", 4, Colors.Accent)
+        else
+            Status.Text = translate("Upload Finished") .. " (" .. total .. ", fails: " .. failedCount .. ", skipped: " .. skippedCount .. ", adopted: " .. adoptedCount .. ")"
+            notify("Upload finished! " .. placedCount .. "/" .. total .. " blocks" .. (failedCount > 0 and (" (" .. failedCount .. " failed)") or ""), 3, failedCount > 0 and Colors.Accent or Colors.Success)
+            if settings.autoClearPreview then PreviewFolder:ClearAllChildren(); currentPreviewModel = nil; cleanupHandles() end
+        end
         task.wait(1); ProgressFrame.Visible = false
+    end
+
+    task.spawn(function()
+        local okRun, errRun = pcall(runUpload)
+        if conn then conn:Disconnect() end
+        uploadRunning = false
+        if not okRun then
+            warn("[Upload] fatal error: " .. tostring(errRun))
+            Status.Text = "Upload error: " .. tostring(errRun)
+            ProgressFrame.Visible = false
+            notify("Upload error (see console F9)", 3, Colors.Accent)
+        end
     end)
 end)
