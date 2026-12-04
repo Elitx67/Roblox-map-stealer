@@ -27,6 +27,30 @@ local LANG = {
 local currentLanguage = "English"
 local function translate(key) return LANG[currentLanguage][key] or key end
 
+local PAPER_ASSETS = {
+    wideFrame = "rbxassetid://121715296724672",
+    paperTexture = "rbxassetid://118705260339303",
+    tornHorizontal = "rbxassetid://90390611110137",
+    thickFrame = "rbxassetid://134752113321282",
+    thinFrame = "rbxassetid://82198426352544",
+    longStrip = "rbxassetid://110162518990596"
+}
+
+local function addPaperImage(parent, name, image, tint, transparency, position, size, zIndex)
+    local img = Instance.new("ImageLabel")
+    img.Name = name
+    img.BackgroundTransparency = 1
+    img.Image = image
+    img.ImageColor3 = tint
+    img.ImageTransparency = transparency or 0
+    img.ScaleType = Enum.ScaleType.Stretch
+    img.Position = position or UDim2.new(0, 0, 0, 0)
+    img.Size = size or UDim2.new(1, 0, 1, 0)
+    img.ZIndex = zIndex or 1
+    img.Parent = parent
+    return img
+end
+
 -- ================= FIRST-TIME WARNING PANEL =================
 local warningTranslations = {
     English = {
@@ -69,18 +93,22 @@ if not alreadyAcked then
     local WFrame = Instance.new("Frame")
     WFrame.Size = UDim2.new(0, 460, 0, 360)
     WFrame.Position = UDim2.new(0.5, -230, 0.5, -180)
-    WFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 40)
+    WFrame.BackgroundColor3 = Color3.fromRGB(24, 10, 29)
     WFrame.BorderSizePixel = 0
     WFrame.Parent = WarningGUI
-    Instance.new("UICorner", WFrame).CornerRadius = UDim.new(0, 12)
+    addPaperImage(WFrame, "WarningPaperTexture", "rbxassetid://118705260339303", Color3.fromRGB(175, 75, 164), 0.72, UDim2.fromOffset(4, 4), UDim2.new(1, -8, 1, -8), 1)
+    addPaperImage(WFrame, "WarningTornFrame", "rbxassetid://134752113321282", Color3.fromRGB(224, 83, 201), 0.03, UDim2.fromOffset(-7, -7), UDim2.new(1, 14, 1, 14), 1)
+    local warningStroke = Instance.new("UIStroke", WFrame)
+    warningStroke.Color = Color3.fromRGB(219, 77, 196)
+    warningStroke.Thickness = 2
     
     local WTitle = Instance.new("TextLabel")
     WTitle.Size = UDim2.new(1, 0, 0, 40)
     WTitle.BackgroundTransparency = 1
     WTitle.Text = warningTranslations[currentLanguage].title
-    WTitle.TextColor3 = Color3.fromRGB(255, 70, 70)
+    WTitle.TextColor3 = Color3.fromRGB(255, 104, 117)
     WTitle.Font = Enum.Font.GothamBold
-    WTitle.TextSize = 18
+    WTitle.TextSize = 17
     WTitle.Parent = WFrame
     
     local WText = Instance.new("TextLabel")
@@ -88,7 +116,7 @@ if not alreadyAcked then
     WText.Position = UDim2.new(0, 10, 0, 40)
     WText.BackgroundTransparency = 1
     WText.Text = warningTranslations[currentLanguage].body
-    WText.TextColor3 = Color3.new(1,1,1)
+    WText.TextColor3 = Color3.fromRGB(239, 224, 237)
     WText.Font = Enum.Font.Gotham
     WText.TextSize = 13
     WText.TextWrapped = true
@@ -98,23 +126,25 @@ if not alreadyAcked then
     local WTranslateBtn = Instance.new("TextButton")
     WTranslateBtn.Size = UDim2.new(0.45, 0, 0, 35)
     WTranslateBtn.Position = UDim2.new(0.03, 0, 1, -45)
-    WTranslateBtn.BackgroundColor3 = Color3.fromRGB(0, 150, 255)
+    WTranslateBtn.BackgroundColor3 = Color3.fromRGB(64, 67, 164)
     WTranslateBtn.TextColor3 = Color3.new(1,1,1)
     WTranslateBtn.Font = Enum.Font.GothamBold
     WTranslateBtn.TextSize = 13
     WTranslateBtn.Text = warningTranslations[currentLanguage].translate
     WTranslateBtn.Parent = WFrame
+    addPaperImage(WTranslateBtn, "ButtonPaperGrain", "rbxassetid://118705260339303", Color3.fromRGB(255, 196, 244), 0.90, UDim2.fromOffset(2, 2), UDim2.new(1, -4, 1, -4), 1)
     Instance.new("UICorner", WTranslateBtn).CornerRadius = UDim.new(0, 6)
     
     local WAcceptBtn = Instance.new("TextButton")
     WAcceptBtn.Size = UDim2.new(0.45, 0, 0, 35)
     WAcceptBtn.Position = UDim2.new(0.52, 0, 1, -45)
-    WAcceptBtn.BackgroundColor3 = Color3.fromRGB(0, 230, 118)
+    WAcceptBtn.BackgroundColor3 = Color3.fromRGB(126, 218, 75)
     WAcceptBtn.TextColor3 = Color3.new(1,1,1)
     WAcceptBtn.Font = Enum.Font.GothamBold
     WAcceptBtn.TextSize = 13
     WAcceptBtn.Text = warningTranslations[currentLanguage].accept
     WAcceptBtn.Parent = WFrame
+    addPaperImage(WAcceptBtn, "ButtonPaperGrain", "rbxassetid://118705260339303", Color3.fromRGB(255, 255, 255), 0.90, UDim2.fromOffset(2, 2), UDim2.new(1, -4, 1, -4), 1)
     Instance.new("UICorner", WAcceptBtn).CornerRadius = UDim.new(0, 6)
     
     WTranslateBtn.MouseButton1Click:Connect(function()
@@ -245,13 +275,13 @@ local function getBestBrickColor(color)
 end
 
 local Colors = {
-    Primary = Color3.fromRGB(0, 200, 255),
-    Secondary = Color3.fromRGB(0, 150, 255),
-    Accent = Color3.fromRGB(255, 70, 70),
-    Success = Color3.fromRGB(0, 230, 118),
-    Background = Color3.fromRGB(15, 15, 25),
-    Panel = Color3.fromRGB(25, 25, 40),
-    Dark = Color3.fromRGB(10, 10, 18),
+    Primary = Color3.fromRGB(224, 76, 205),
+    Secondary = Color3.fromRGB(155, 55, 150),
+    Accent = Color3.fromRGB(210, 55, 95),
+    Success = Color3.fromRGB(132, 220, 85),
+    Background = Color3.fromRGB(10, 7, 13),
+    Panel = Color3.fromRGB(24, 12, 27),
+    Dark = Color3.fromRGB(12, 8, 16),
 }
 
 local ProgressFrame = Instance.new("Frame")
@@ -371,21 +401,104 @@ local function getPiggyBlockType(p)
     return "Normal"
 end
 
+local PAPER_COLORS = {
+    Ink = Color3.fromRGB(20, 10, 25),
+    Panel = Color3.fromRGB(35, 15, 39),
+    Paper = Color3.fromRGB(190, 72, 174),
+    Pink = Color3.fromRGB(231, 91, 207),
+    Text = Color3.fromRGB(250, 239, 248),
+    Green = Color3.fromRGB(126, 218, 75),
+    Red = Color3.fromRGB(211, 47, 91),
+    Blue = Color3.fromRGB(64, 67, 164)
+}
+
 local function createPanel(nameKey, size, pos)
     local Main = Instance.new("Frame")
-    Main.Name = nameKey; Main.Size = size; Main.Position = pos
-    Main.BackgroundColor3 = Colors.Panel; Main.BackgroundTransparency = 0.1; Main.Active = true; Main.Draggable = true
-    Instance.new("UICorner", Main).CornerRadius = UDim.new(0, 12)
-    local shadow = Instance.new("ImageLabel", Main); shadow.Size = UDim2.new(1, 10, 1, 10); shadow.Position = UDim2.new(0, -5, 0, -5); shadow.BackgroundTransparency = 1; shadow.Image = "rbxassetid://1316048017"; shadow.ImageColor3 = Color3.new(0,0,0); shadow.ImageTransparency = 0.5; shadow.ZIndex = -1
-    local Header = Instance.new("Frame", Main); Header.Size = UDim2.new(1, 0, 0, 40); Header.BackgroundColor3 = Colors.Secondary; Header.BackgroundTransparency = 0.85
-    Instance.new("UICorner", Header).CornerRadius = UDim.new(0, 12)
-    local Title = Instance.new("TextLabel", Header); Title.Size = UDim2.new(0.8, 0, 1, 0); Title.Position = UDim2.fromOffset(12, 0); Title.Text = translate(nameKey); Title:SetAttribute("TranslationKey", nameKey); Title.TextColor3 = Color3.new(1,1,1); Title.Font = Enum.Font.GothamBold; Title.TextSize = 12; Title.BackgroundTransparency = 1; Title.TextXAlignment = Enum.TextXAlignment.Left
-    local Content = Instance.new("Frame", Main); Content.Name = "Content"; Content.Size = UDim2.new(1, -20, 1, -50); Content.Position = UDim2.fromOffset(10, 45); Content.BackgroundTransparency = 1
-    local MinBtn = Instance.new("TextButton", Header); MinBtn.Size = UDim2.fromOffset(30, 30); MinBtn.Position = UDim2.new(1, -38, 0, 5); MinBtn.Text = "-"; MinBtn.BackgroundColor3 = Color3.fromRGB(40,40,60); MinBtn.TextColor3 = Color3.new(1,1,1); MinBtn.Font = Enum.Font.GothamBold; MinBtn.TextSize = 16
-    Instance.new("UICorner", MinBtn).CornerRadius = UDim.new(0, 6)
+    Main.Name = nameKey
+    Main.Size = size
+    Main.Position = pos
+    Main.BackgroundColor3 = PAPER_COLORS.Panel
+    Main.BackgroundTransparency = 0
+    Main.BorderSizePixel = 0
+    Main.Active = true
+    Main.Draggable = true
+    Main.ClipsDescendants = false
+
+    -- Panel construido como una superficie de papel, no como una capa decorativa suelta.
+    addPaperImage(Main, "PaperSurface", PAPER_ASSETS.paperTexture,
+        Color3.fromRGB(175, 82, 165), 0.68, UDim2.fromOffset(3, 3), UDim2.new(1, -6, 1, -6), 1)
+    addPaperImage(Main, "OuterTornPaper", PAPER_ASSETS.wideFrame,
+        PAPER_COLORS.Pink, 0.02, UDim2.fromOffset(-7, -7), UDim2.new(1, 14, 1, 14), 1)
+    addPaperImage(Main, "InnerPaperEdge", PAPER_ASSETS.thinFrame,
+        Color3.fromRGB(244, 123, 222), 0.28, UDim2.fromOffset(-2, -2), UDim2.new(1, 4, 1, 4), 1)
+
+    local stroke = Instance.new("UIStroke")
+    stroke.Name = "PaperEdgeStroke"
+    stroke.Color = Color3.fromRGB(215, 77, 195)
+    stroke.Thickness = 2
+    stroke.Transparency = 0.12
+    stroke.Parent = Main
+
+    local Header = Instance.new("Frame")
+    Header.Name = "Header"
+    Header.Size = UDim2.new(1, 0, 0, 42)
+    Header.BackgroundColor3 = PAPER_COLORS.Ink
+    Header.BackgroundTransparency = 0.06
+    Header.BorderSizePixel = 0
+    Header.ZIndex = 2
+    Header.Parent = Main
+    addPaperImage(Header, "HeaderPaperStrip", PAPER_ASSETS.longStrip,
+        Color3.fromRGB(194, 70, 180), 0.40, UDim2.new(0, 0, 0, 0), UDim2.new(1, 0, 1, 0), 2)
+    addPaperImage(Header, "HeaderTornEdge", PAPER_ASSETS.tornHorizontal,
+        Color3.fromRGB(232, 105, 216), 0.42, UDim2.new(0, 0, 1, -5), UDim2.new(1, 0, 0, 8), 3)
+
+    local Title = Instance.new("TextLabel")
+    Title.Name = "Title"
+    Title.Size = UDim2.new(0.8, 0, 1, 0)
+    Title.Position = UDim2.fromOffset(13, 0)
+    Title.Text = translate(nameKey)
+    Title:SetAttribute("TranslationKey", nameKey)
+    Title.TextColor3 = Color3.fromRGB(255, 151, 237)
+    Title.Font = Enum.Font.GothamBold
+    Title.TextSize = 15
+    Title.BackgroundTransparency = 1
+    Title.TextXAlignment = Enum.TextXAlignment.Left
+    Title.ZIndex = 4
+    Title.Parent = Header
+
+    local Content = Instance.new("Frame")
+    Content.Name = "Content"
+    Content.Size = UDim2.new(1, -22, 1, -54)
+    Content.Position = UDim2.fromOffset(11, 49)
+    Content.BackgroundColor3 = PAPER_COLORS.Ink
+    Content.BackgroundTransparency = 0.30
+    Content.BorderSizePixel = 0
+    Content.ZIndex = 2
+    Content.Parent = Main
+
+    local MinBtn = Instance.new("TextButton")
+    MinBtn.Name = "MinimizeButton"
+    MinBtn.Size = UDim2.fromOffset(30, 28)
+    MinBtn.Position = UDim2.new(1, -37, 0, 7)
+    MinBtn.Text = "−"
+    MinBtn.BackgroundColor3 = Color3.fromRGB(66, 24, 65)
+    MinBtn.TextColor3 = PAPER_COLORS.Text
+    MinBtn.Font = Enum.Font.GothamBold
+    MinBtn.TextSize = 18
+    MinBtn.BorderSizePixel = 0
+    MinBtn.ZIndex = 5
+    MinBtn.Parent = Header
+    local minStroke = Instance.new("UIStroke")
+    minStroke.Color = PAPER_COLORS.Pink
+    minStroke.Thickness = 1
+    minStroke.Parent = MinBtn
+
     local isMin = false
     MinBtn.MouseButton1Click:Connect(function()
-        isMin = not isMin; Content.Visible = not isMin; Main:TweenSize(isMin and UDim2.fromOffset(size.X.Offset, 40) or size, "Out", "Quad", 0.3, true); MinBtn.Text = isMin and "+" or "-"; Header.BackgroundTransparency = isMin and 0.95 or 0.85
+        isMin = not isMin
+        Content.Visible = not isMin
+        Main:TweenSize(isMin and UDim2.fromOffset(size.X.Offset, 42) or size, "Out", "Quad", 0.25, true)
+        MinBtn.Text = isMin and "+" or "−"
     end)
     return Main, Content
 end
@@ -1361,3 +1474,123 @@ UploadBtn.MouseButton1Click:Connect(function()
         end
     end)
 end)
+
+-- ================= COMPLETE PAPER UI REDESIGN =================
+-- This pass styles every visible interface, including the separately-created warning GUI.
+-- It changes presentation only; existing button connections, settings and callbacks remain untouched.
+local function ensureStroke(guiObject, color, thickness, transparency)
+    local stroke = guiObject:FindFirstChildOfClass("UIStroke")
+    if not stroke then
+        stroke = Instance.new("UIStroke")
+        stroke.Parent = guiObject
+    end
+    stroke.Color = color
+    stroke.Thickness = thickness or 1
+    stroke.Transparency = transparency or 0
+    return stroke
+end
+
+local function buttonPalette(button)
+    local key = (button:GetAttribute("TranslationKey") or button.Text or ""):upper()
+    if key:find("FORMAT") then return Color3.fromRGB(64, 67, 164) end
+    if key:find("SAVE") or key:find("SELECT MAP") or key:find("PREVIEW") or key:find("UNDERSTAND") then
+        return Color3.fromRGB(126, 218, 75)
+    end
+    if key:find("CLEAR") or key:find("CANCEL") or key:find("RESET") or key:find("DELETE") then
+        return Color3.fromRGB(211, 47, 91)
+    end
+    if key:find("UPLOAD") or key:find("MOVE") or key:find("ROTATE") or key:find("CLOSE") then
+        return Color3.fromRGB(177, 47, 119)
+    end
+    if key == "ON" or key == "ACTIVADO" or key == "LIGADO" then
+        return Color3.fromRGB(126, 218, 75)
+    end
+    if key == "OFF" or key == "DESACTIVADO" or key == "DESLIGADO" then
+        return Color3.fromRGB(103, 39, 69)
+    end
+    return Color3.fromRGB(79, 34, 78)
+end
+
+local function styleGuiTree(root)
+    for _, obj in ipairs(root:GetDescendants()) do
+        if obj:IsA("TextButton") then
+            obj.BackgroundColor3 = buttonPalette(obj)
+            obj.BackgroundTransparency = 0
+            obj.TextColor3 = Color3.fromRGB(255, 250, 255)
+            obj.Font = Enum.Font.GothamBold
+            obj.TextSize = math.clamp(obj.TextSize, 12, 16)
+            obj.BorderSizePixel = 0
+            ensureStroke(obj, Color3.fromRGB(239, 125, 218), 1, 0.12)
+            if not obj:FindFirstChild("ButtonPaperGrain") then
+                addPaperImage(obj, "ButtonPaperGrain", PAPER_ASSETS.paperTexture,
+                    Color3.fromRGB(255, 196, 244), 0.88, UDim2.fromOffset(2, 2), UDim2.new(1, -4, 1, -4), obj.ZIndex)
+            end
+        elseif obj:IsA("TextBox") then
+            obj.BackgroundColor3 = Color3.fromRGB(22, 11, 27)
+            obj.BackgroundTransparency = 0.04
+            obj.TextColor3 = Color3.fromRGB(250, 235, 247)
+            obj.PlaceholderColor3 = Color3.fromRGB(180, 145, 177)
+            obj.Font = Enum.Font.Gotham
+            obj.BorderSizePixel = 0
+            ensureStroke(obj, Color3.fromRGB(172, 66, 157), 1, 0.18)
+        elseif obj:IsA("TextLabel") then
+            obj.TextColor3 = obj.Name == "Title"
+                and Color3.fromRGB(255, 151, 237)
+                or Color3.fromRGB(241, 228, 240)
+            if obj.Name == "Title" then
+                obj.Font = Enum.Font.GothamBold
+                obj.TextSize = math.max(obj.TextSize, 15)
+            elseif obj.BackgroundTransparency >= 1 then
+                obj.Font = Enum.Font.Gotham
+            end
+        elseif obj:IsA("ScrollingFrame") then
+            obj.BackgroundColor3 = Color3.fromRGB(19, 9, 23)
+            obj.BackgroundTransparency = 0.08
+            obj.BorderSizePixel = 0
+            obj.ScrollBarImageColor3 = Color3.fromRGB(224, 91, 202)
+            obj.ScrollBarThickness = 5
+            ensureStroke(obj, Color3.fromRGB(129, 48, 120), 1, 0.3)
+        elseif obj:IsA("Frame") and obj.Name ~= "NotificationContainer" then
+            if obj.Name == "LoadingUI" then
+                obj.BackgroundColor3 = Color3.fromRGB(26, 11, 30)
+            end
+        end
+    end
+end
+
+styleGuiTree(ScreenGui)
+
+-- Rebuild progress window as a paper-framed component, with all content above its texture.
+ProgressFrame.BackgroundColor3 = Color3.fromRGB(24, 10, 28)
+ProgressFrame.BackgroundTransparency = 0
+ProgressFrame.BorderSizePixel = 0
+addPaperImage(ProgressFrame, "ProgressPaperTexture", PAPER_ASSETS.paperTexture,
+    Color3.fromRGB(172, 77, 160), 0.70, UDim2.fromOffset(4, 4), UDim2.new(1, -8, 1, -8), 49)
+addPaperImage(ProgressFrame, "ProgressTornBorder", PAPER_ASSETS.thickFrame,
+    Color3.fromRGB(221, 83, 202), 0.03, UDim2.fromOffset(-6, -6), UDim2.new(1, 12, 1, 12), 49)
+ensureStroke(ProgressFrame, Color3.fromRGB(220, 81, 197), 2, 0.08)
+ProgressText.TextColor3 = Color3.fromRGB(255, 237, 251)
+ProgressText.Font = Enum.Font.GothamBold
+Fill.BackgroundColor3 = Color3.fromRGB(126, 218, 75)
+
+-- Floating hide/show control follows the same paper language.
+ToggleFrame.BackgroundColor3 = Color3.fromRGB(30, 12, 34)
+ToggleFrame.BackgroundTransparency = 0
+ToggleFrame.BorderSizePixel = 0
+addPaperImage(ToggleFrame, "TogglePaperTexture", PAPER_ASSETS.paperTexture,
+    Color3.fromRGB(175, 77, 163), 0.65, UDim2.fromOffset(2, 2), UDim2.new(1, -4, 1, -4), 200)
+addPaperImage(ToggleFrame, "TogglePaperBorder", PAPER_ASSETS.thinFrame,
+    Color3.fromRGB(232, 103, 216), 0.05, UDim2.fromOffset(-4, -4), UDim2.new(1, 8, 1, 8), 200)
+ensureStroke(ToggleFrame, Color3.fromRGB(224, 86, 204), 2, 0.05)
+ToggleBtn.BackgroundColor3 = Color3.fromRGB(72, 27, 73)
+ToggleBtn.TextColor3 = Color3.fromRGB(255, 241, 252)
+ToggleBtn.Font = Enum.Font.GothamBold
+
+-- Explicitly preserve the reference's three action colors after language/text updates.
+for _, obj in ipairs(ScreenGui:GetDescendants()) do
+    if obj:IsA("TextButton") then
+        obj.BackgroundColor3 = buttonPalette(obj)
+    end
+end
+if Status then Status.TextColor3 = Color3.fromRGB(238, 220, 236) end
+if MapBlockCountLabel then MapBlockCountLabel.TextColor3 = Color3.fromRGB(225, 190, 218) end
