@@ -374,6 +374,26 @@ local function loadAssets()
             local cilb = lights:FindFirstChild("CustomInvisibleLightBlock")
             if cilb then Sustitutos["InvisibleLight"] = cilb:FindFirstChild("CustomInvisibleLightBlock") or cilb:FindFirstChildOfClass("Model") or cilb end
         end
+        -- Image blocks live outside ReplicatedStorage.Blocks in this experience.
+        local special = Services.RS:FindFirstChild("SpecialBlocks")
+        local imageBeta = special and special:FindFirstChild("EventItems_ImageBlockBeta")
+        local links = imageBeta and imageBeta:FindFirstChild("Links")
+        local textureFolder = links and links:FindFirstChild("TextureBlock")
+        local decalFolder = links and links:FindFirstChild("DecalBlock")
+        if textureFolder then Sustitutos["TextureBlock"] = textureFolder:FindFirstChild("TextureBlock") or textureFolder:FindFirstChildOfClass("Model") end
+        if decalFolder then Sustitutos["DecalBlock"] = decalFolder:FindFirstChild("DecalBlock") or decalFolder:FindFirstChildOfClass("Model") end
+        -- Dump-confirmed fallback path: ReplicatedStorage.Blocks.Links.<ImageBlock>.<ImageBlock>
+        local gameLinks = blocks:FindFirstChild("Links")
+        if gameLinks then
+            local texLink = gameLinks:FindFirstChild("TextureBlock")
+            local decLink = gameLinks:FindFirstChild("DecalBlock")
+            if not Sustitutos["TextureBlock"] and texLink then
+                Sustitutos["TextureBlock"] = texLink:FindFirstChild("TextureBlock") or texLink:FindFirstChildOfClass("Model")
+            end
+            if not Sustitutos["DecalBlock"] and decLink then
+                Sustitutos["DecalBlock"] = decLink:FindFirstChild("DecalBlock") or decLink:FindFirstChildOfClass("Model")
+            end
+        end
     end)
 end
 loadAssets()
@@ -394,10 +414,10 @@ local function getPiggyBlockType(p)
     if lowName:find("noclip") then return "NoClip"
     elseif sName == "Truss" or lowName:find("truss") or lowName:find("ladder") then return "Normal"
     elseif sName == "Cylinder" or lowName:find("cylinder") then return "Cylinder"
+    elseif sName == "Wedge" or lowName:find("wedge") then return "Wedge"
     elseif (p.Transparency > 0 and p.Transparency < 0.9) or p.Material.Name == "Glass" then return "Transparent"
     elseif lowName:find("invisible") or p.Transparency >= 0.9 then if hasLight then return "InvisibleLight" else return "Invisible" end
-    elseif sName == "Ball" or sName == "Sphere" then return "Sphere"
-    elseif sName == "Wedge" or lowName:find("wedge") then return "Wedge" end
+    elseif sName == "Ball" or sName == "Sphere" then return "Sphere" end
     return "Normal"
 end
 
@@ -784,6 +804,14 @@ local function serializePart(p, format, pType, lightData, withLightField)
         entry = { n = p.Name, shape = sName, p = {p.Position.X, p.Position.Y, p.Position.Z}, r = {p.Orientation.X, p.Orientation.Y, p.Orientation.Z}, s = {p.Size.X, p.Size.Y, p.Size.Z}, c = {p.Color.r, p.Color.g, p.Color.b}, t = p.Transparency, m = p.Material.Name }
         if withLightField then entry.light = lightData end
     end
+    -- Invisible cylinder/wedge geometry is rebuilt as its real shape with a black ForceField finish.
+    local shapeName = "Block"
+    pcall(function() if p:IsA("Part") then shapeName = p.Shape.Name end end)
+    if p.Transparency >= 0.9 and (shapeName == "Cylinder" or shapeName == "Wedge") then
+        entry.ivf = true
+        entry.c = {0, 0, 0}
+        entry.m = "ForceField"
+    end
     return entry
 end
 
@@ -851,6 +879,255 @@ local function getHumanoidModel(part, cache)
     return nil
 end
 
+-- =====================================================================
+-- PIPELINE DE BLOQUES:  1) DETECTAR -> 2) EXTRAER -> 3) GUARDAR -> 4) RECONSTRUIR
+-- Cada bloque guardado lleva `pt` (tipo) y sus propiedades propias:
+--   TextureBlock / DecalBlock -> img = {id, face, transparency, opacity, stretched, tileU, tileV, offU, offV}
+--                                imageParts = {color = {cf,size}, decal = {cf,size}}
+--   Invisibles Cylinder/Wedge -> ivf = true (negro + ForceField)
+--   InvisibleLight            -> light = {R,G,B,Brightness,Range}
+-- Todo vive en la tabla BP para no consumir locales del script (límite 200).
+-- =====================================================================
+local BP = { IMG = { TextureBlock = true, DecalBlock = true } }
+
+local function normName(s) return (string.lower(tostring(s)):gsub("[%s_]", "")) end
+
+local function safeEnum(enumType, name, default)
+    local ok, v = pcall(function() return enumType[name] end)
+    return (ok and v) or default
+end
+
+function BP.toId(v)
+    if type(v) == "number" then return v > 0 and math.floor(v) or nil end
+    if type(v) == "string" then
+        local n = tonumber(v:match("%d+"))
+        return (n and n > 0) and n or nil
+    end
+    return nil
+end
+
+-- ---------------------- 1) DETECTAR ----------------------
+-- Devuelve "TextureBlock" | "DecalBlock" | nil. Reconoce por nombre (contiene el token)
+-- o por estructura (ColorPart/DecalPart directos + evidencia de imagen).
+-- Firma real del juego (links_dump): Configuration > IntValue "Image Id" (+ Opacity/Stretched en Decal).
+local function hasImageIdConfig(inst)
+    for _, ch in ipairs(inst:GetChildren()) do
+        if ch:IsA("ValueBase") and normName(ch.Name) == "imageid" then return true end
+        if ch:IsA("Configuration") or ch:IsA("Folder") then
+            for _, v in ipairs(ch:GetChildren()) do
+                if v:IsA("ValueBase") and normName(v.Name) == "imageid" then return true end
+            end
+        end
+    end
+    return false
+end
+
+-- Part normal (cubo) con Texture/Decal hijo y un id válido -> bloque de imagen.
+-- Solo cubos sin luz y no invisibles: así nunca se pierde la geometría de cilindros/cuñas.
+function BP.detectPartImage(inst)
+    if not inst:IsA("Part") or inst.Shape ~= Enum.PartType.Block then return nil end
+    if inst:FindFirstChildWhichIsA("PointLight") or inst:FindFirstChildWhichIsA("SpotLight") or inst:FindFirstChildWhichIsA("SurfaceLight") then return nil end
+    local obj = BP.imageObject(inst, nil)
+    if not obj then return nil end
+    local ok, id = pcall(function() return BP.toId(obj.Texture) end)
+    if not (ok and id) then return nil end
+    local isDecal = obj.ClassName ~= "Texture"
+    -- Part invisible: solo es bloque de imagen si lleva un Decal visible (ej. rejillas, pósters).
+    if inst.Transparency >= 0.9 and (not isDecal or obj.Transparency >= 1) then return nil end
+    return isDecal and "DecalBlock" or "TextureBlock"
+end
+
+-- Host = Model o BasePart. Devuelve "TextureBlock" | "DecalBlock" | nil.
+function BP.detectImageModel(inst)
+    if not inst or inst == workspace or not (inst:IsA("Model") or inst:IsA("BasePart")) then return nil end
+    local n = normName(inst.Name)
+    local byName
+    if n:find("textureblock", 1, true) then byName = "TextureBlock"
+    elseif n:find("decalblock", 1, true) then byName = "DecalBlock" end
+    local cfg = hasImageIdConfig(inst)
+    if not byName and not cfg then return BP.detectPartImage(inst) end
+    if inst:IsA("Model") and not inst:FindFirstChildWhichIsA("BasePart", true) then return nil end
+    if byName then return byName end
+    -- Clasificación estructural: Decal = DecalPart / Decal / Opacity / Stretched; si no, Texture.
+    if inst:FindFirstChild("DecalPart", true) then return "DecalBlock" end
+    local hasTexture = false
+    for _, o in ipairs(inst:GetDescendants()) do
+        local cn = o.ClassName
+        if cn == "Decal" then return "DecalBlock" end
+        if cn == "Texture" then hasTexture = true end
+        if o:IsA("ValueBase") then
+            local on = normName(o.Name)
+            if on == "opacity" or on == "stretched" then return "DecalBlock" end
+        end
+    end
+    return "TextureBlock"
+end
+
+-- Devuelve (tipo, clase) donde clase = "image" | "part".
+function BP.detect(inst)
+    local img = BP.detectImageModel(inst)
+    if img then return img, "image" end
+    if inst:IsA("BasePart") then return getPiggyBlockType(inst), "part" end
+    return nil
+end
+
+-- ---------------------- 2) EXTRAER ----------------------
+function BP.imageObject(model, kind)
+    local best, bestScore, fallback
+    for _, o in ipairs(model:GetDescendants()) do
+        local cn = o.ClassName
+        if cn == "Texture" or cn == "Decal" then
+            local ok, id = pcall(function() return BP.toId(o.Texture) end)
+            if ok and id and (not kind or (kind == "TextureBlock") == (cn == "Texture")) then
+                local score = -o.Transparency
+                if not best or score > bestScore then best, bestScore = o, score end
+            end
+            fallback = fallback or o
+        elseif cn == "ImageLabel" or cn == "ImageButton" then
+            fallback = fallback or o
+        end
+    end
+    return best or fallback
+end
+
+-- Lee un ajuste por nombre: ValueBase (Configuration) primero, atributo después.
+function BP.setting(model, wanted)
+    for _, o in ipairs(model:GetDescendants()) do
+        if o:IsA("ValueBase") and normName(o.Name) == wanted then
+            local ok, v = pcall(function() return o.Value end)
+            if ok and v ~= nil then return v end
+        end
+    end
+    local function attrs(o)
+        for k, v in pairs(o:GetAttributes()) do if normName(k) == wanted then return v end end
+    end
+    local v = attrs(model)
+    if v ~= nil then return v end
+    for _, o in ipairs(model:GetDescendants()) do
+        v = attrs(o)
+        if v ~= nil then return v end
+    end
+    return nil
+end
+
+function BP.extractImage(model, kind)
+    local colorPart = (model:IsA("BasePart") and model) or model:FindFirstChild("ColorPart") or model:FindFirstChild("ColorPart", true) or model:FindFirstChildWhichIsA("BasePart", true)
+    if not colorPart then error("image block has no ColorPart") end
+    local decalPart = model:FindFirstChild("DecalPart", true)
+    local obj = BP.imageObject(model, kind)
+    local pivot = model:GetPivot()
+    local isTex = obj and obj.ClassName == "Texture"
+
+    -- Image Id: config "Image Id" > propiedad del objeto > atributo ImageId
+    local id = BP.toId(BP.setting(model, "imageid"))
+    if not id and obj then
+        pcall(function()
+            if obj:IsA("Decal") then id = BP.toId(obj.Texture) else id = BP.toId(obj.Image) end
+        end)
+    end
+
+    local img = { id = id, face = "Front", transparency = 0, opacity = 100 }
+    if obj then
+        pcall(function()
+            if obj:IsA("Decal") then
+                img.face = obj.Face.Name
+                img.transparency = obj.Transparency
+            else
+                img.transparency = 1 - obj.ImageTransparency
+            end
+        end)
+        img.opacity = math.clamp(math.floor((1 - img.transparency) * 100 + 0.5), 0, 100)
+        if isTex then
+            pcall(function()
+                img.tileU, img.tileV = obj.StudsPerTileU, obj.StudsPerTileV
+                img.offU, img.offV = obj.OffsetStudsU, obj.OffsetStudsV
+            end)
+        end
+    end
+    local opacity = tonumber(BP.setting(model, "opacity"))
+    if opacity then img.opacity = math.clamp(opacity, 0, 100) end
+    if kind == "DecalBlock" then
+        local st = BP.setting(model, "stretched")
+        if st == nil then st = true end
+        img.stretched = (st == true)
+    end
+
+    local invHost = model:IsA("BasePart") and model.Transparency >= 0.9 and kind == "DecalBlock"
+    local origFace = img.face
+    if invHost then img.face = "Front" end
+    local rx, ry, rz = pivot:ToOrientation()
+    local entry = {
+        pt = kind,
+        p = {pivot.Position.X, pivot.Position.Y, pivot.Position.Z},
+        r = {math.deg(rx), math.deg(ry), math.deg(rz)},
+        s = {colorPart.Size.X, colorPart.Size.Y, colorPart.Size.Z},
+        c = {colorPart.Color.R, colorPart.Color.G, colorPart.Color.B},
+        m = colorPart.Material.Name,
+        img = img,
+        imageParts = {
+            color = {cf = {pivot:ToObjectSpace(colorPart.CFrame):GetComponents()}, size = {colorPart.Size.X, colorPart.Size.Y, colorPart.Size.Z}}
+        }
+    }
+    if decalPart then
+        entry.imageParts.decal = {cf = {pivot:ToObjectSpace(decalPart.CFrame):GetComponents()}, size = {decalPart.Size.X, decalPart.Size.Y, decalPart.Size.Z}}
+    end
+    if invHost then
+        -- La parte original es invisible: el ColorPart se reduce al mínimo y la imagen va en un
+        -- DecalPart fino pegado a la cara donde estaba el Decal (su frente = esa cara).
+        local sz, half = colorPart.Size, colorPart.Size / 2
+        local w, h = BP.faceDims(sz, origFace)
+        local offs = { Front = Vector3.new(0, 0, -half.Z), Back = Vector3.new(0, 0, half.Z), Top = Vector3.new(0, half.Y, 0),
+            Bottom = Vector3.new(0, -half.Y, 0), Right = Vector3.new(half.X, 0, 0), Left = Vector3.new(-half.X, 0, 0) }
+        local rots = { Front = CFrame.new(), Back = CFrame.Angles(0, math.pi, 0), Top = CFrame.Angles(math.rad(90), 0, 0),
+            Bottom = CFrame.Angles(math.rad(-90), 0, 0), Right = CFrame.Angles(0, math.rad(-90), 0), Left = CFrame.Angles(0, math.rad(90), 0) }
+        local dcf = CFrame.new(offs[origFace] or offs.Front) * (rots[origFace] or rots.Front)
+        entry.imageParts.color = { cf = {CFrame.new():GetComponents()}, size = {0.05, 0.05, 0.05} }
+        entry.imageParts.decal = { cf = {dcf:GetComponents()}, size = {math.max(w, 0.05), math.max(h, 0.05), 0.05} }
+        entry.invHost = true
+    end
+    return entry
+end
+
+-- Compatibilidad: archivos viejos con imageId/opacity/stretched en la raíz.
+function BP.readImg(d)
+    local i = type(d.img) == "table" and d.img or {}
+    local st = i.stretched
+    if st == nil then st = d.stretched end
+    if st == nil then st = (d.pt == "DecalBlock") end
+    return {
+        id = BP.toId(i.id or d.imageId),
+        face = i.face or d.imageFace or "Front",
+        transparency = math.clamp(tonumber(i.transparency or d.imageTransparency) or 0, 0, 1),
+        opacity = math.clamp(tonumber(i.opacity or d.opacity) or 100, 0, 100),
+        stretched = st == true,
+        tileU = tonumber(i.tileU), tileV = tonumber(i.tileV),
+        offU = tonumber(i.offU), offV = tonumber(i.offV),
+    }
+end
+
+function BP.faceDims(size, face)
+    if face == "Left" or face == "Right" then return size.Z, size.Y end
+    if face == "Top" or face == "Bottom" then return size.X, size.Z end
+    return size.X, size.Y
+end
+
+-- ---------------------- 3) GUARDAR ----------------------
+-- Elige el contenedor con más bloques reales dentro del filtro (empate -> BuildModel).
+function BP.resolveRoot(inBox)
+    local best, bestN = nil, -1
+    for _, name in ipairs({"BuildModel", "LoadedMap"}) do
+        local c = workspace:FindFirstChild(name)
+        if c then
+            local n = 0
+            for _, o in ipairs(c:GetDescendants()) do
+                if o:IsA("BasePart") and (not inBox or inBox(o)) then n += 1 end
+            end
+            if n > bestN then best, bestN = c, n end
+        end
+    end
+    return best or workspace
+end
+
 -- Recolector único: respeta savePlayers / saveNPCs, sin duplicados.
 -- root: contenedor a escanear. inBox: función opcional de filtro espacial.
 local function collectParts(root, inBox)
@@ -859,7 +1136,29 @@ local function collectParts(root, inBox)
     local camera = workspace.CurrentCamera
 
     local function scan(container, onlyChars)
-        for _, p in ipairs(container:GetDescendants()) do
+        local descendants = container:GetDescendants()
+        for _, model in ipairs(descendants) do
+            if seen[model] or not (model:IsA("Model") or model:IsA("BasePart")) then continue end
+            if model == SelectionPart or model:IsDescendantOf(PreviewFolder) then continue end
+            local imageKind = BP.detectImageModel(model)
+            if imageKind then
+                local pivot = model:GetPivot()
+                local modelPart = (model:IsA("BasePart") and model) or model:FindFirstChild("ColorPart", true) or model:FindFirstChildWhichIsA("BasePart", true)
+                local hm = modelPart and getHumanoidModel(modelPart, cache) or nil
+                local allowed = true
+                if hm then
+                    local plr = Services.Players:GetPlayerFromCharacter(hm)
+                    allowed = (plr and settings.savePlayers) or (not plr and settings.saveNPCs)
+                end
+                if allowed and (not inBox or inBox({Position = pivot.Position})) then
+                    seen[model] = true
+                    table.insert(list, model)
+                    -- sus BaseParts internos jamás se guardan como bloques normales
+                    for _, child in ipairs(model:GetDescendants()) do if child:IsA("BasePart") then seen[child] = true end end
+                end
+            end
+        end
+        for _, p in ipairs(descendants) do
             if not p:IsA("BasePart") or seen[p] then continue end
             if p == SelectionPart or p.Name == "RMS_BoundingBox"
                 or p:IsDescendantOf(PreviewFolder) or (camera and p:IsDescendantOf(camera)) then continue end
@@ -890,24 +1189,80 @@ local function collectParts(root, inBox)
     return list, stats
 end
 
+-- Invisible + sin colisión + sin luz = bloque fantasma: no aporta nada, no se guarda.
+function BP.isGhost(p)
+    if p.Transparency < 0.9 or p.CanCollide then return false end
+    if p:FindFirstChildWhichIsA("PointLight") or p:FindFirstChildWhichIsA("SpotLight") or p:FindFirstChildWhichIsA("SurfaceLight") then return false end
+    return true
+end
+BP.ghost = 0
+
 local function appendEntries(data, p, format)
+    local kind, class = BP.detect(p)
+    if not kind then return end
+    if class == "image" then
+        table.insert(data, BP.extractImage(p, kind))
+        return
+    end
+    if BP.isGhost(p) then BP.ghost += 1; return end
     local lightData = extractLightData(p)
-    local pType = getPiggyBlockType(p)
-    if lightData and pType ~= "Invisible" and pType ~= "InvisibleLight" then
-        table.insert(data, serializePart(p, format, pType, lightData, false))
+    if lightData and kind ~= "Invisible" and kind ~= "InvisibleLight" then
+        table.insert(data, serializePart(p, format, kind, lightData, false))
         table.insert(data, makeLightBlockEntry(p, lightData, format))
     else
-        table.insert(data, serializePart(p, format, pType, lightData, true))
+        table.insert(data, serializePart(p, format, kind, lightData, true))
     end
 end
 
 local function buildSaveData(parts, format)
     local data, failed = {}, 0
+    BP.ghost = 0
     for i, p in ipairs(parts) do
-        if not pcall(appendEntries, data, p, format) then failed += 1 end
+        local ok, err = pcall(appendEntries, data, p, format)
+        if not ok then failed += 1; warn("[Save] " .. p:GetFullName() .. ": " .. tostring(err)) end
         if i % 400 == 0 then task.wait() end
     end
     return data, failed
+end
+
+-- Si no se detectó ningún Decal/Texture, lista sospechosos en F9 (nombre/clase/ruta).
+function BP.diagnose(root)
+    local cache, total = {}, 0
+    local function isSus(o)
+        local n = normName(o.Name)
+        return o.ClassName == "Decal" or o.ClassName == "Texture"
+            or (o:IsA("ValueBase") and n == "imageid")
+            or n:find("decalblock", 1, true) or n:find("textureblock", 1, true)
+    end
+    local function report(container)
+        local nParts, nModels, nImg, shown = 0, 0, 0, 0
+        for _, o in ipairs(container:GetDescendants()) do
+            if o:IsA("BasePart") then nParts += 1 elseif o:IsA("Model") then nModels += 1 end
+            if isSus(o) and not getHumanoidModel(o, cache) and not o:IsDescendantOf(PreviewFolder) then
+                nImg += 1; total += 1
+                if shown < 15 then
+                    shown += 1
+                    local sib = {}
+                    local par = o.Parent
+                    if par then for _, ch in ipairs(par:GetChildren()) do if #sib < 10 then sib[#sib + 1] = ch.Name .. ":" .. ch.ClassName end end end
+                    warn(string.format("[Save/diag] %s (%s) | padre: %s (%s) | hermanos: %s", o:GetFullName(), o.ClassName,
+                        par and par.Name or "nil", par and par.ClassName or "nil", table.concat(sib, ", ")))
+                end
+            end
+        end
+        warn(string.format("[Save/diag] %s: BaseParts=%d Models=%d sospechosos=%d", container.Name, nParts, nModels, nImg))
+    end
+    local any = false
+    for _, name in ipairs({"BuildModel", "LoadedMap"}) do
+        local c = workspace:FindFirstChild(name)
+        if c then any = true; report(c) end
+    end
+    if not any then
+        local names = {}
+        for _, ch in ipairs(workspace:GetChildren()) do if #names < 40 then names[#names + 1] = ch.Name .. ":" .. ch.ClassName end end
+        warn("[Save/diag] No existe BuildModel ni LoadedMap. Hijos de Workspace: " .. table.concat(names, ", "))
+    end
+    return total
 end
 
 local function runSave(saveName, format, root, inBox, msg)
@@ -921,8 +1276,16 @@ local function runSave(saveName, format, root, inBox, msg)
         Status.Text = translate("Error saving file. Try again."); notify("Nothing serialized", 2, Colors.Accent)
         return
     end
+    local tex, dec, ivf = 0, 0, 0
+    for _, e in ipairs(data) do
+        if e.pt == "TextureBlock" then tex += 1 elseif e.pt == "DecalBlock" then dec += 1 end
+        if e.ivf then ivf += 1 end
+    end
+    local sus = (tex + dec == 0) and BP.diagnose(root) or 0
     if saveFile(saveName, data, msg) then
-        Status.Text = Status.Text .. string.format("\nPlayers: %d | NPCs: %d | fails: %d", stats.players, stats.npcs, failed)
+        if sus > 0 then Status.Text = Status.Text .. "\nSospechosos de imagen: " .. sus .. " (ver F9)" end
+        Status.Text = Status.Text .. string.format("\nRoot: %s | Texture: %d | Decal: %d | InvCyl/Wedge: %d\nInvisibles sin colisión omitidos: %d\nPlayers: %d | NPCs: %d | fails: %d",
+            root.Name, tex, dec, ivf, BP.ghost, stats.players, stats.npcs, failed)
     end
 end
 
@@ -936,7 +1299,7 @@ SaveZ.MouseButton1Click:Connect(function()
             local l = cf:PointToObjectSpace(p.Position)
             return math.abs(l.X) <= half.X and math.abs(l.Y) <= half.Y and math.abs(l.Z) <= half.Z
         end
-        local root = workspace:FindFirstChild("LoadedMap") or workspace:FindFirstChild("BuildModel") or workspace
+        local root = BP.resolveRoot(inBox)
         runSave(saveName, format, root, inBox)
     end)
 end)
@@ -995,6 +1358,71 @@ end
 MapInputBtn.MouseButton1Click:Connect(function() openFileManager("LOAD", MapInputBtn.Text, function(selectedName) MapInputBtn.Text = selectedName; updateBlockCountLabel(selectedName) end) end)
 ExpNameInput:GetPropertyChangedSignal("Text"):Connect(function() if not PanelExplorer.Visible then return end; updateBlockCountLabel(ExpNameInput.Text) end)
 
+-- ---------------------- 4) RECONSTRUIR (vista previa) ----------------------
+-- TextureBlock -> Texture (con tiling) | DecalBlock -> Decal. No son equivalentes.
+function BP.previewImage(i, d, p, parent)
+    local img = BP.readImg(d)
+    local colorData = d.imageParts and d.imageParts.color or {size = d.s}
+    local colorPreview = Instance.new("Part")
+    colorPreview.Name = tostring(i) .. "_ColorPreview"
+    colorPreview.Anchored = true; colorPreview.CanCollide = false; colorPreview.CastShadow = false
+    colorPreview.Size = Vector3.new(unpack(colorData.size or d.s or {4.5, 4.5, 4.5}))
+    colorPreview.CFrame = p.CFrame * CFrame.new(unpack(colorData.cf or {0,0,0,1,0,0,0,1,0,0,0,1}))
+    colorPreview.Color = p.Color; colorPreview.Material = p.Material
+    colorPreview.Transparency = settings.previewTransparency
+    colorPreview.Parent = parent
+    if not img.id then return end
+
+    local face = safeEnum(Enum.NormalId, img.face, Enum.NormalId.Front)
+    local url = "rbxassetid://" .. tostring(img.id)
+    if d.pt == "TextureBlock" then
+        local tex = Instance.new("Texture")
+        tex.Name = "RMS_ImagePreview"
+        tex.Texture = url; tex.Face = face
+        tex.Transparency = img.transparency
+        local fu, fv = BP.faceDims(colorPreview.Size, img.face)
+        tex.StudsPerTileU = img.tileU or math.max(fu, 0.05)
+        tex.StudsPerTileV = img.tileV or math.max(fv, 0.05)
+        tex.OffsetStudsU = img.offU or 0; tex.OffsetStudsV = img.offV or 0
+        tex.Parent = colorPreview
+    else
+        local surface = colorPreview
+        local partData = d.imageParts and d.imageParts.decal
+        if partData then
+            surface = Instance.new("Part")
+            surface.Name = tostring(i) .. "_ImageSurface"
+            surface.Anchored = true; surface.CanCollide = false; surface.CastShadow = false
+            surface.Transparency = 1
+            surface.Size = Vector3.new(unpack(partData.size or {p.Size.X, p.Size.Y, 0.05}))
+            surface.CFrame = p.CFrame * CFrame.new(unpack(partData.cf or {0,0,0,1,0,0,0,1,0,0,0,1}))
+            surface.Parent = parent
+        end
+        local decal = Instance.new("Decal")
+        decal.Name = "RMS_ImagePreview"
+        decal.Texture = url; decal.Face = face
+        decal.Transparency = math.clamp(1 - img.opacity / 100, 0, 1)
+        decal.Parent = surface
+    end
+end
+
+function BP.previewGeometry(p, d, parent, lastOffset)
+    local pType = d.pt or "Normal"
+    local shape = d.shape or "Block"
+    if pType == "Cylinder" then shape = "Cylinder" elseif pType == "Sphere" then shape = "Ball" elseif pType == "Wedge" then shape = "Wedge" end
+    pcall(function() p.Shape = shape end)
+    p.Size = Vector3.new(unpack(d.s)); p.Position = Vector3.new(unpack(d.p)) + lastOffset; p.Orientation = Vector3.new(unpack(d.r))
+    if d.ivf then
+        p.Color = Color3.new(0, 0, 0)
+        p.Material = Enum.Material.ForceField
+    else
+        if d.c then p.Color = getBestBrickColor(Color3.new(unpack(d.c))).Color else p.Color = Color3.fromRGB(200, 200, 255) end
+        p.Material = safeEnum(Enum.Material, d.m or "SmoothPlastic", Enum.Material.SmoothPlastic)
+    end
+    p.TopSurface = Enum.SurfaceType.Smooth
+    p.BottomSurface = Enum.SurfaceType.Smooth
+    p.Transparency = settings.previewTransparency; p.CanCollide = false; p.Anchored = true; p.CastShadow = false; p.Parent = parent
+end
+
 PreviewBtn.MouseButton1Click:Connect(function()
     local file = folderPath .. MapInputBtn.Text .. ".json"
     if not isfile(file) then Status.Text = translate("File not found"); showNotification("File not found", 2, Colors.Accent); return end
@@ -1005,21 +1433,28 @@ PreviewBtn.MouseButton1Click:Connect(function()
     if #blocksData == 0 then showNotification("No blocks in file", 2, Colors.Accent); return end
     currentPreviewModel = Instance.new("Model", PreviewFolder); currentPreviewModel.Name = "Preview_Group"
     local firstPos = Vector3.new(blocksData[1].p[1], blocksData[1].p[2], blocksData[1].p[3]); local lastOffset = hrp.Position - firstPos
+    local failedPrev = 0
     for i, d in ipairs(blocksData) do
         if d.pt == "InvisibleLight" and not settings.loadInvLights then continue end
-        local p = Instance.new("Part"); p.Name = tostring(i); local pType = d.pt or "Normal"; local shape = "Block"
-        if d.shape then shape = d.shape end
-        if pType == "Cylinder" then shape = "Cylinder" elseif pType == "Sphere" then shape = "Ball" elseif pType == "Wedge" then shape = "Wedge" end
-        pcall(function() p.Shape = shape end)
-        p.Size = Vector3.new(unpack(d.s)); p.Position = Vector3.new(unpack(d.p)) + lastOffset; p.Orientation = Vector3.new(unpack(d.r))
-        if d.c then p.Color = getBestBrickColor(Color3.new(unpack(d.c))).Color else p.Color = Color3.fromRGB(200, 200, 255) end
-        local matName = d.m or "SmoothPlastic"
-        p.Material = Enum.Material[matName] or Enum.Material.SmoothPlastic
-        p.TopSurface = Enum.SurfaceType.Smooth
-        p.BottomSurface = Enum.SurfaceType.Smooth
-        p.Transparency = settings.previewTransparency; p.CanCollide = false; p.Anchored = true; p.CastShadow = false; p.Parent = currentPreviewModel
+        local ok, err = pcall(function()
+            if BP.IMG[d.pt] then
+                -- ancla invisible (el upload la busca por nombre = índice) + partes de imagen
+                local p = Instance.new("Part"); p.Name = tostring(i)
+                p.Size = Vector3.new(unpack(d.s or {4.5, 4.5, 4.5}))
+                local r = d.r or {0, 0, 0}
+                p.CFrame = (CFrame.new(unpack(d.p)) * CFrame.fromOrientation(math.rad(r[1] or 0), math.rad(r[2] or 0), math.rad(r[3] or 0))) + lastOffset
+                p.Color = d.c and Color3.new(unpack(d.c)) or Color3.new(1, 1, 1)
+                p.Material = safeEnum(Enum.Material, d.m or "SmoothPlastic", Enum.Material.SmoothPlastic)
+                p.Transparency = 1; p.CanCollide = false; p.Anchored = true; p.CastShadow = false; p.Parent = currentPreviewModel
+                BP.previewImage(i, d, p, currentPreviewModel)
+            else
+                local p = Instance.new("Part"); p.Name = tostring(i)
+                BP.previewGeometry(p, d, currentPreviewModel, lastOffset)
+            end
+        end)
+        if not ok then failedPrev += 1; warn("[Preview] block " .. i .. ": " .. tostring(err)) end
     end
-    updateBoundingPart(); Status.Text = translate("Preview Loaded"); showNotification("Preview loaded: " .. #blocksData .. " blocks", 2, Colors.Success)
+    updateBoundingPart(); Status.Text = translate("Preview Loaded") .. (failedPrev > 0 and (" (fails: " .. failedPrev .. ")") or ""); showNotification("Preview loaded: " .. #blocksData .. " blocks", 2, Colors.Success)
 end)
 
 MoveBtn.MouseButton1Click:Connect(function()
@@ -1124,7 +1559,9 @@ UploadBtn.MouseButton1Click:Connect(function()
         elseif bType == "Invisible" then t = Sustitutos["Invisible"] or t
         elseif bType == "InvisibleLight" then t = Sustitutos["InvisibleLight"] or Sustitutos["Invisible"] or t
         elseif bType == "Sphere" then t = Sustitutos["Sphere"] or t
-        elseif bType == "Wedge" then t = Sustitutos["Wedge"] or t end
+        elseif bType == "Wedge" then t = Sustitutos["Wedge"] or t
+        elseif bType == "TextureBlock" then t = Sustitutos["TextureBlock"]
+        elseif bType == "DecalBlock" then t = Sustitutos["DecalBlock"] end
         return t
     end
 
@@ -1181,7 +1618,7 @@ UploadBtn.MouseButton1Click:Connect(function()
     local function processEntry(i)
         local function setReason(r) reasons[i] = r end
         local d = blocksData[i]
-        local bType = d.pt or "Normal"
+        local bType = d.pt or ((d.shape == "Cylinder" or d.shape == "Wedge" or d.shape == "Ball") and (d.shape == "Ball" and "Sphere" or d.shape) or "Normal")
         local prev = previewModel:FindFirstChild(tostring(i))
         if not prev then setReason("preview part missing"); return false, "perm" end
         local tpl = getTemplate(bType)
@@ -1189,12 +1626,69 @@ UploadBtn.MouseButton1Click:Connect(function()
 
         local tPosCF = prev.CFrame
         local finalSize = Vector3.new(unpack(d.s or {1, 1, 1}))
-        local brickColor = getBestBrickColor(Color3.new(unpack(d.c or {1, 1, 1})))
-        local material = Enum.Material[d.m or "SmoothPlastic"] or Enum.Material.SmoothPlastic
+        local brickColor = d.ivf and BrickColor.new("Really black") or getBestBrickColor(Color3.new(unpack(d.c or {1, 1, 1})))
+        local material = d.ivf and Enum.Material.ForceField or (Enum.Material[d.m or "SmoothPlastic"] or Enum.Material.SmoothPlastic)
         local light = d.light
         local isInv = (bType == "Invisible" or bType == "InvisibleLight")
 
         local inst = nil
+        if bType == "TextureBlock" or bType == "DecalBlock" then
+            if not tpl then missingTpl[bType] = true; setReason("missing image-block template"); return false, "perm" end
+            local targetPivot = tPosCF
+            local lstImage = existing[keyOf(tpl.Name, targetPivot.Position)]
+            if lstImage and #lstImage > 0 and not settings.skipDuplicates then
+                while #lstImage > 0 and not inst do
+                    local candidate = table.remove(lstImage)
+                    if candidate.Parent and not claimed[candidate] then inst = candidate; claimed[candidate] = true; adoptedCount = adoptedCount + 1 end
+                end
+            elseif lstImage and #lstImage > 0 and settings.skipDuplicates then
+                prev:Destroy(); return false, "skip"
+            end
+            if not inst then
+                local spawnCF = high and CFrame.new(targetPivot.Position.X, 4000 + (spawnN % 40) * 12, targetPivot.Position.Z) or targetPivot
+                if high then spawnN = spawnN + 1 end
+                local spawnPos = spawnCF.Position
+                inst = invokePlace(tpl, spawnCF, brickColor, material, function(ch)
+                    return (ch:GetPivot().Position - spawnPos).Magnitude < 6
+                end, function() return inflight <= 1 end, setReason)
+            end
+            if not inst then return false end
+            local colorPart = inst:FindFirstChild("ColorPart", true) or refPart(inst)
+            local decalPart = inst:FindFirstChild("DecalPart", true)
+            if not colorPart then setReason("image block ColorPart missing"); return false end
+            local partsData = d.imageParts or {}
+            local function targetPartCF(partData)
+                if type(partData) == "table" and type(partData.cf) == "table" and #partData.cf >= 12 then
+                    return targetPivot * CFrame.new(unpack(partData.cf))
+                end
+                return targetPivot
+            end
+            local colorData = partsData.color or {size = d.s}
+            local colorCF = targetPartCF(colorData)
+            local colorSize = Vector3.new(unpack((colorData and colorData.size) or d.s or {4.5,4.5,4.5}))
+            local resizeArgs = {colorPart, colorCF, colorSize}
+            if bType == "DecalBlock" and decalPart then
+                local decalData = partsData.decal or {size = {colorSize.X, colorSize.Y, 0.05}}
+                table.insert(resizeArgs, decalPart)
+                table.insert(resizeArgs, targetPartCF(decalData))
+                table.insert(resizeArgs, Vector3.new(unpack(decalData.size or {colorSize.X,colorSize.Y,0.05})))
+            end
+            local resized = pcall(function() cr:InvokeServer(inst, resizeArgs) end)
+            pcall(function() cm:InvokeServer(inst, targetPivot) end)
+            local img = BP.readImg(d)
+            if ubs and img.id then
+                local props = { ["Image Id"] = img.id }
+                if bType == "DecalBlock" then
+                    props.Opacity = img.opacity
+                    props.Stretched = img.stretched
+                end
+                pcall(function() ubs:InvokeServer(inst, props) end)
+            end
+            if prev.Parent then prev:Destroy() end
+            placedByType[bType] = (placedByType[bType] or 0) + 1
+            if not resized then setReason("image block resize remote failed") end
+            return true
+        end
         local lst = existing[keyOf(tpl.Name, tPosCF.Position)]
         if lst and #lst > 0 then
             if settings.skipDuplicates then prev:Destroy(); return false, "skip" end
