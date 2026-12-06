@@ -408,7 +408,7 @@ end
 
 local function getPiggyBlockType(p)
     local sName = "Block"
-    pcall(function() if p:IsA("TrussPart") then sName = "Truss" elseif p:IsA("Part") then sName = p.Shape.Name end end)
+    pcall(function() if p:IsA("TrussPart") then sName = "Truss" elseif p:IsA("WedgePart") then sName = "Wedge" elseif p:IsA("Part") then sName = p.Shape.Name end end)
     local lowName = p.Name:lower()
     local hasLight = p:FindFirstChildWhichIsA("PointLight") or p:FindFirstChildWhichIsA("SurfaceLight") or p:FindFirstChildWhichIsA("SpotLight")
     if lowName:find("noclip") then return "NoClip"
@@ -630,9 +630,10 @@ local settings = {
     autoClearPreview = false, showWarnings = true, searchTimeout = 20,
     previewTransparency = 0.5, savePlayers = false, saveNPCs = false,
     saveInvLights = true, loadInvLights = true, skipDuplicates = false,
+    approxComplex = true, meshDetail = 20,
 }
 
-local PanelSettings, SetContent = createPanel("SETTINGS", UDim2.fromOffset(300, 620), UDim2.new(0.5, -150, 0.5, -310))
+local PanelSettings, SetContent = createPanel("SETTINGS", UDim2.fromOffset(300, 700), UDim2.new(0.5, -150, 0.5, -350))
 PanelSettings.Parent = ScreenGui; PanelSettings.Visible = false
 local toggleButtons = {}
 
@@ -661,13 +662,14 @@ local function createSlider(parent, y, key, labelKey, minVal, maxVal, isInt)
 end
 
 local yOff = 5
-for _, pair in ipairs({ {"fastUpload","Fast parallel upload"},{"disableInvisible","Disable invisible blocks"},{"dontBuildInvBlocks","Dont Build InvBlocks"},{"autoClearPreview","Auto-clear preview"},{"showWarnings","Show warnings"},{"savePlayers","Save Players?"},{"saveNPCs","Save NPCs?"},{"saveInvLights","Save InvLights?"},{"loadInvLights","Load InvLights?"},{"skipDuplicates","Skip Duplicates"} }) do
+for _, pair in ipairs({ {"fastUpload","Fast parallel upload"},{"disableInvisible","Disable invisible blocks"},{"dontBuildInvBlocks","Dont Build InvBlocks"},{"autoClearPreview","Auto-clear preview"},{"showWarnings","Show warnings"},{"savePlayers","Save Players?"},{"saveNPCs","Save NPCs?"},{"saveInvLights","Save InvLights?"},{"loadInvLights","Load InvLights?"},{"skipDuplicates","Skip Duplicates"},{"approxComplex","Approximate Unions/Meshes"} }) do
     createToggle(SetContent, yOff, pair[1], pair[2]); yOff = yOff + 32
 end
 createSlider(SetContent, yOff, "previewTransparency", "Preview transparency", 0, 1); yOff = yOff + 32
 createSlider(SetContent, yOff, "searchTimeout", "Search timeout (s)", 5, 30); yOff = yOff + 32
 createSlider(SetContent, yOff, "buildDelay", "Build speed (s)", 0.02, 1); yOff = yOff + 32
 createSlider(SetContent, yOff, "parallel", "Parallel jobs", 1, 32, true); yOff = yOff + 32
+createSlider(SetContent, yOff, "meshDetail", "Mesh detail", 6, 40, true); yOff = yOff + 32
 
 local langLabel = Instance.new("TextLabel", SetContent); langLabel.Size = UDim2.new(0.4, 0, 0, 28); langLabel.Position = UDim2.fromOffset(0, yOff); langLabel.Text = translate("Language") .. ":"; langLabel:SetAttribute("TranslationKey", "Language"); langLabel.TextColor3 = Color3.new(1,1,1); langLabel.BackgroundTransparency = 1; langLabel.Font = Enum.Font.GothamBold; langLabel.TextSize = 12; langLabel.TextXAlignment = Enum.TextXAlignment.Left
 local langBtn = Instance.new("TextButton", SetContent); langBtn.Size = UDim2.new(0.3, 0, 0, 28); langBtn.Position = UDim2.new(0.7, 0, 0, yOff); langBtn.Text = currentLanguage; langBtn.BackgroundColor3 = Colors.Dark; langBtn.TextColor3 = Color3.new(1,1,1); langBtn.Font = Enum.Font.GothamBold; langBtn.TextSize = 11
@@ -681,7 +683,7 @@ yOff = yOff + 32
 local resetBtn = Instance.new("TextButton", SetContent); resetBtn.Size = UDim2.new(0.48, 0, 0, 32); resetBtn.Position = UDim2.new(0, 0, 0, yOff); resetBtn.Text = translate("Reset settings"); resetBtn:SetAttribute("TranslationKey", "Reset settings"); resetBtn.BackgroundColor3 = Color3.fromRGB(200, 150, 50); resetBtn.TextColor3 = Color3.new(1,1,1); resetBtn.Font = Enum.Font.GothamBold; resetBtn.TextSize = 12
 Instance.new("UICorner", resetBtn).CornerRadius = UDim.new(0, 6)
 resetBtn.MouseButton1Click:Connect(function()
-    settings.fastUpload = true; settings.parallel = 8; settings.disableInvisible = false; settings.dontBuildInvBlocks = false; settings.autoClearPreview = false; settings.showWarnings = true; settings.searchTimeout = 20; settings.buildDelay = 0.05; settings.previewTransparency = 0.5; settings.savePlayers = false; settings.saveNPCs = false; settings.saveInvLights = true; settings.loadInvLights = true; settings.skipDuplicates = false
+    settings.fastUpload = true; settings.parallel = 8; settings.disableInvisible = false; settings.dontBuildInvBlocks = false; settings.autoClearPreview = false; settings.showWarnings = true; settings.searchTimeout = 20; settings.buildDelay = 0.05; settings.previewTransparency = 0.5; settings.savePlayers = false; settings.saveNPCs = false; settings.saveInvLights = true; settings.loadInvLights = true; settings.skipDuplicates = false; settings.approxComplex = true; settings.meshDetail = 20
     for _, t in ipairs(toggleButtons) do t.btn.Text = settings[t.key] and translate("ON") or translate("OFF"); t.btn.BackgroundColor3 = settings[t.key] and Colors.Success or Colors.Accent end
     showNotification(translate("Settings reset"), 2, Colors.Success)
 end)
@@ -1197,6 +1199,229 @@ function BP.isGhost(p)
 end
 BP.ghost = 0
 
+-- ---------------------------------------------------------------------
+-- UNION / MESH -> varios bloques cubo (aproximación).
+-- El juego solo tiene bloques primitivos, así que la forma se reconstruye por "columnas":
+-- el eje más fino de la parte es el eje del rayo; en las otras dos se cuadricula. Cada columna
+-- lanza un rayo desde cada lado (solo contra esa parte) y obtiene su grosor real; las columnas
+-- vacías (cortes / negate / huecos) no generan bloque. Columnas vecinas iguales se fusionan.
+-- ---------------------------------------------------------------------
+BP.MAX_BLOCKS = 250
+BP.approx, BP.approxBlocks, BP.rays = 0, 0, 0
+
+function BP.isComplex(p) return p:IsA("UnionOperation") or p:IsA("MeshPart") end
+
+local function comp(v, k) return k == 1 and v.X or (k == 2 and v.Y or v.Z) end
+
+-- Calibra hacia dónde sube un WedgePart real (sin suposiciones): crea uno local, lanza dos rayos
+-- y mira cuál extremo (frente -Z o fondo +Z) es el alto. Devuelve +1 si el alto está en +Z, -1 si en -Z.
+function BP.calibrateWedge()
+    if BP.wedgeS then return BP.wedgeS end
+    BP.wedgeS = 1
+    pcall(function()
+        local w = Instance.new("WedgePart")
+        w.Anchored = true; w.CanCollide = false; w.CanQuery = true; w.Transparency = 1
+        w.Size = Vector3.new(4, 4, 4); w.CFrame = CFrame.new(0, 6000, 0)
+        w.Parent = workspace
+        task.wait(0.05)
+        local rp = RaycastParams.new()
+        rp.FilterType = Enum.RaycastFilterType.Include
+        rp.FilterDescendantsInstances = {w}
+        local front = workspace:Raycast(Vector3.new(0, 6010, -1.2), Vector3.new(0, -20, 0), rp)
+        local back = workspace:Raycast(Vector3.new(0, 6010, 1.2), Vector3.new(0, -20, 0), rp)
+        w:Destroy()
+        if front and back then BP.wedgeS = (back.Position.Y > front.Position.Y) and 1 or -1 end
+    end)
+    return BP.wedgeS
+end
+
+function BP.clipBand(lo, hi, c0, d, mn, mx)
+    if math.abs(d) < 1e-9 then
+        if c0 < mn or c0 > mx then return 1, -1 end
+        return lo, hi
+    end
+    local t1, t2 = (mn - c0) / d, (mx - c0) / d
+    if t1 > t2 then t1, t2 = t2, t1 end
+    return math.max(lo, t1), math.min(hi, t2)
+end
+
+-- ¿La forma es un cilindro (eje X/Y/Z) o una esfera? Se compara el grosor medido de cada columna
+-- con el grosor esperado de cada primitiva; si una encaja claramente mejor que el cubo, se usa esa.
+function BP.fitPrimitive(grid, nb, nc, db, dc, dims, a, b, c, Q, cf)
+    if nb < 4 or nc < 4 then return nil end
+    local A, rb, rc = dims[a], dims[b] / 2, dims[c] / 2
+    local errs = { box = 0, cylA = 0, cylB = 0, cylC = 0, sph = 0 }
+    local function e(g, exp)
+        if not g then return exp end
+        local th, ctr = (g[2] - g[1]) * Q, (g[1] + g[2]) * Q / 2
+        return math.abs(th / A - exp) + math.abs(ctr) / A
+    end
+    for i = 1, nb do
+        local nu = (-rb + (i - 0.5) * db) / rb
+        for j = 1, nc do
+            local nw = (-rc + (j - 0.5) * dc) / rc
+            local g = grid[i][j]
+            local r2 = nu * nu + nw * nw
+            errs.box += e(g, 1)
+            errs.cylA += e(g, r2 <= 1 and 1 or 0)
+            errs.cylB += e(g, math.sqrt(math.max(0, 1 - nw * nw)))
+            errs.cylC += e(g, math.sqrt(math.max(0, 1 - nu * nu)))
+            errs.sph += e(g, math.sqrt(math.max(0, 1 - r2)))
+        end
+    end
+    -- Cuña: se prueban las 24 orientaciones posibles y se compara el grosor esperado (recorte exacto
+    -- de la línea contra el prisma triangular) con el medido en cada columna.
+    local sgn = BP.calibrateWedge()
+    local AXV = {Vector3.xAxis, Vector3.yAxis, Vector3.zAxis}
+    local wBest, wData = 1e9, nil
+    for iy = 1, 3 do for sy = -1, 1, 2 do for iz = 1, 3 do if iz ~= iy then for sz = -1, 1, 2 do
+        local ix = 6 - iy - iz
+        local Ry, Rz = AXV[iy] * sy, AXV[iz] * sz
+        local Rx = Ry:Cross(Rz)
+        local W, H, L = dims[ix], dims[iy], dims[iz]
+        local dx, dy, dz = comp(Rx, a), comp(Ry, a), comp(Rz, a)
+        local err = 0
+        for i = 1, nb do
+            local u = -rb + (i - 0.5) * db
+            for j = 1, nc do
+                local w = -rc + (j - 0.5) * dc
+                local tt = {0, 0, 0}; tt[b] = u; tt[c] = w
+                local P0 = Vector3.new(tt[1], tt[2], tt[3])
+                local cx0, cy0, cz0 = Rx:Dot(P0), Ry:Dot(P0), Rz:Dot(P0)
+                local lo, hi = -A / 2, A / 2
+                lo, hi = BP.clipBand(lo, hi, cx0, dx, -W / 2, W / 2)
+                lo, hi = BP.clipBand(lo, hi, cy0, dy, -H / 2, H / 2)
+                lo, hi = BP.clipBand(lo, hi, cz0, dz, -L / 2, L / 2)
+                local alpha, beta = cy0 / H - sgn * cz0 / L, dy / H - sgn * dz / L
+                if math.abs(beta) < 1e-9 then
+                    if alpha > 0 then lo, hi = 1, -1 end
+                elseif beta > 0 then hi = math.min(hi, -alpha / beta)
+                else lo = math.max(lo, -alpha / beta) end
+                local g = grid[i][j]
+                local has = hi - lo > 1e-4
+                if g then
+                    local al, ah = g[1] * Q, g[2] * Q
+                    if has then err += (math.abs(al - lo) + math.abs(ah - hi)) / A else err += (ah - al) / A end
+                elseif has then
+                    err += (hi - lo) / A
+                end
+            end
+        end
+        if err < wBest then wBest, wData = err, {Rx, Ry, Rz, W, H, L} end
+    end end end end end
+    errs.wedge = wBest
+    local n = nb * nc
+    local bestK, bestE = nil, 1e9
+    for k, v in pairs(errs) do
+        if k ~= "box" and v / n < bestE then bestK, bestE = k, v / n end
+    end
+    if not bestK or bestE > 0.06 or (errs.box / n) - bestE < 0.08 then return nil end
+    if bestK == "wedge" then
+        return { { cf = cf * CFrame.fromMatrix(Vector3.zero, wData[1], wData[2], wData[3]), size = Vector3.new(wData[4], wData[5], wData[6]), pt = "Wedge" } }
+    end
+    local mx, mn = math.max(dims[1], dims[2], dims[3]), math.min(dims[1], dims[2], dims[3])
+    if bestK == "sph" then
+        if mx / mn > 1.25 then return nil end
+        return { { cf = cf, size = Vector3.new(dims[1], dims[2], dims[3]), pt = "Sphere" } }
+    end
+    local k = (bestK == "cylA" and a) or (bestK == "cylB" and b) or c
+    local rot, size
+    if k == 1 then rot, size = CFrame.new(), Vector3.new(dims[1], dims[2], dims[3])
+    elseif k == 2 then rot, size = CFrame.Angles(0, 0, math.rad(90)), Vector3.new(dims[2], dims[1], dims[3])
+    else rot, size = CFrame.Angles(0, math.rad(90), 0), Vector3.new(dims[3], dims[2], dims[1]) end
+    return { { cf = cf * rot, size = size, pt = "Cylinder" } }
+end
+
+function BP.decomposeShape(p, detail)
+    local params = RaycastParams.new()
+    params.FilterType = Enum.RaycastFilterType.Include
+    params.FilterDescendantsInstances = {p}
+    local S, cf = p.Size, p.CFrame
+    local dims = {S.X, S.Y, S.Z}
+    local a = 1
+    for k = 2, 3 do if dims[k] < dims[a] then a = k end end
+    local b, c = (a % 3) + 1, ((a + 1) % 3) + 1
+    local cell = math.max(math.max(dims[1], dims[2], dims[3]) / detail, 0.25)
+    local nb = math.clamp(math.ceil(dims[b] / cell), 1, detail)
+    local nc = math.clamp(math.ceil(dims[c] / cell), 1, detail)
+    local db, dc = dims[b] / nb, dims[c] / nc
+    local function lp(u, v, w)
+        local t = {0, 0, 0}; t[a] = u; t[b] = v; t[c] = w
+        return Vector3.new(t[1], t[2], t[3])
+    end
+    local dir = cf:VectorToWorldSpace(lp(1, 0, 0)) * (dims[a] + 2)
+    local Q = 0.05
+    local grid, filled = {}, 0
+    for i = 1, nb do
+        grid[i] = {}
+        local v = -dims[b] / 2 + (i - 0.5) * db
+        for j = 1, nc do
+            local w = -dims[c] / 2 + (j - 0.5) * dc
+            local o1 = cf:PointToWorldSpace(lp(-dims[a] / 2 - 1, v, w))
+            local o2 = cf:PointToWorldSpace(lp(dims[a] / 2 + 1, v, w))
+            local r1 = workspace:Raycast(o1, dir, params)
+            local r2 = workspace:Raycast(o2, -dir, params)
+            BP.rays += 2
+            if BP.rays % 800 == 0 then task.wait() end
+            if r1 and r2 then
+                local l = comp(cf:PointToObjectSpace(r1.Position), a)
+                local h = comp(cf:PointToObjectSpace(r2.Position), a)
+                local li, hi = math.floor(l / Q + 0.5), math.floor(h / Q + 0.5)
+                if hi > li then grid[i][j] = {li, hi}; filled += 1 end
+            end
+        end
+    end
+    if filled == 0 then return nil end
+    local prim = BP.fitPrimitive(grid, nb, nc, db, dc, dims, a, b, c, Q, cf)
+    if prim then return prim end
+
+    local used, boxes = {}, {}
+    for i = 1, nb do used[i] = {} end
+    local function same(i, j, li, hi)
+        local g = grid[i] and grid[i][j]
+        return g and not used[i][j] and g[1] == li and g[2] == hi
+    end
+    for i = 1, nb do
+        for j = 1, nc do
+            local g = grid[i][j]
+            if g and not used[i][j] then
+                local li, hi = g[1], g[2]
+                local wj = 1
+                while j + wj <= nc and same(i, j + wj, li, hi) do wj += 1 end
+                local rows = 1
+                while i + rows <= nb do
+                    local ok = true
+                    for jj = j, j + wj - 1 do if not same(i + rows, jj, li, hi) then ok = false; break end end
+                    if not ok then break end
+                    rows += 1
+                end
+                for ii = i, i + rows - 1 do for jj = j, j + wj - 1 do used[ii][jj] = true end end
+                local sa, sb, sc = (hi - li) * Q, rows * db, wj * dc
+                local ca = (li + hi) * Q / 2
+                local cb = -dims[b] / 2 + (i - 1) * db + sb / 2
+                local cc = -dims[c] / 2 + (j - 1) * dc + sc / 2
+                table.insert(boxes, { cf = cf * CFrame.new(lp(ca, cb, cc)), size = lp(sa, sb, sc) })
+            end
+        end
+    end
+    return boxes
+end
+
+-- Baja el detalle hasta que el número de bloques entre en el límite; nil = usar el bloque entero.
+function BP.decomposeAdaptive(p)
+    local S = p.Size
+    if math.max(S.X, S.Y, S.Z) < 1.5 then return nil end
+    local d0 = math.floor(settings.meshDetail or 20)
+    for _, d in ipairs({d0, math.floor(d0 * 0.7), math.floor(d0 * 0.5), 6}) do
+        if d >= 2 then
+            local boxes = BP.decomposeShape(p, d)
+            if not boxes then return nil end
+            if #boxes <= BP.MAX_BLOCKS then return boxes end
+        end
+    end
+    return nil
+end
+
 local function appendEntries(data, p, format)
     local kind, class = BP.detect(p)
     if not kind then return end
@@ -1205,6 +1430,25 @@ local function appendEntries(data, p, format)
         return
     end
     if BP.isGhost(p) then BP.ghost += 1; return end
+    if settings.approxComplex and BP.isComplex(p) and p.Transparency < 0.9 and not extractLightData(p) then
+        local boxes = BP.decomposeAdaptive(p)
+        if boxes and (#boxes > 1 or boxes[1].pt) then
+            for _, bx in ipairs(boxes) do
+                local e = serializePart(p, format, kind, nil, false)
+                local pos = bx.cf.Position
+                e.p = {pos.X, pos.Y, pos.Z}
+                e.s = {bx.size.X, bx.size.Y, bx.size.Z}
+                if bx.pt then
+                    local rx, ry, rz = bx.cf:ToOrientation()
+                    e.r = {math.deg(rx), math.deg(ry), math.deg(rz)}
+                    if format == "NEW" then e.pt = bx.pt else e.shape = (bx.pt == "Sphere" and "Ball") or (bx.pt == "Wedge" and "Wedge") or "Cylinder" end
+                end
+                table.insert(data, e)
+            end
+            BP.approx += 1; BP.approxBlocks += #boxes
+            return
+        end
+    end
     local lightData = extractLightData(p)
     if lightData and kind ~= "Invisible" and kind ~= "InvisibleLight" then
         table.insert(data, serializePart(p, format, kind, lightData, false))
@@ -1216,7 +1460,7 @@ end
 
 local function buildSaveData(parts, format)
     local data, failed = {}, 0
-    BP.ghost = 0
+    BP.ghost = 0; BP.approx = 0; BP.approxBlocks = 0
     for i, p in ipairs(parts) do
         local ok, err = pcall(appendEntries, data, p, format)
         if not ok then failed += 1; warn("[Save] " .. p:GetFullName() .. ": " .. tostring(err)) end
@@ -1284,8 +1528,8 @@ local function runSave(saveName, format, root, inBox, msg)
     local sus = (tex + dec == 0) and BP.diagnose(root) or 0
     if saveFile(saveName, data, msg) then
         if sus > 0 then Status.Text = Status.Text .. "\nSospechosos de imagen: " .. sus .. " (ver F9)" end
-        Status.Text = Status.Text .. string.format("\nRoot: %s | Texture: %d | Decal: %d | InvCyl/Wedge: %d\nInvisibles sin colisión omitidos: %d\nPlayers: %d | NPCs: %d | fails: %d",
-            root.Name, tex, dec, ivf, BP.ghost, stats.players, stats.npcs, failed)
+        Status.Text = Status.Text .. string.format("\nRoot: %s | Texture: %d | Decal: %d | InvCyl/Wedge: %d\nInvisibles sin colisión omitidos: %d | Union/Mesh aproximados: %d (%d bloques)\nPlayers: %d | NPCs: %d | fails: %d",
+            root.Name, tex, dec, ivf, BP.ghost, BP.approx, BP.approxBlocks, stats.players, stats.npcs, failed)
     end
 end
 
@@ -1448,7 +1692,7 @@ PreviewBtn.MouseButton1Click:Connect(function()
                 p.Transparency = 1; p.CanCollide = false; p.Anchored = true; p.CastShadow = false; p.Parent = currentPreviewModel
                 BP.previewImage(i, d, p, currentPreviewModel)
             else
-                local p = Instance.new("Part"); p.Name = tostring(i)
+                local p = Instance.new(d.pt == "Wedge" and "WedgePart" or "Part"); p.Name = tostring(i)
                 BP.previewGeometry(p, d, currentPreviewModel, lastOffset)
             end
         end)
